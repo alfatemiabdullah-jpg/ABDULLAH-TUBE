@@ -261,9 +261,10 @@
                         <div>
                             <div class="flex items-center justify-center sm:justify-start gap-2">
                                 <h2 id="profileName" class="text-2xl font-extrabold">أنت (نجم المنصة)</h2>
-                                <i class="fa-solid fa-circle-check text-blue-500 text-lg" title="حساب مشهور موثق"></i>
                             </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">مساحة إدارة محتواك على ABDULLAH TUBE • الإحصاءات هنا محلية على هذا المتصفح</p>
+                            <p id="profileHandle" class="text-xs font-bold text-red-400 mt-1">@creator</p>
+                            <p id="profileBio" class="text-sm text-gray-600 dark:text-gray-300 mt-2 max-w-2xl">مرحباً بك في قناتي على ABDULLAH TUBE.</p>
+                            <p class="text-[10px] text-gray-500 mt-1">ملف القناة وإحصاءاته محفوظة محلياً على هذا المتصفح حالياً.</p>
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3 text-xs font-bold">
                                 <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-video text-blue-500 ml-1"></i> <span id="statVideos">0</span> فيديو</span>
                                 <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-heart text-red-500 ml-1"></i> <span id="statLikes">0</span> إعجاب</span>
@@ -274,9 +275,10 @@
                     <button onclick="openAddModal()" class="px-6 py-3 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm shadow-lg shadow-red-500/30 transition shrink-0">
                         <i class="fa-solid fa-cloud-arrow-up ml-1"></i> نشر فيديو جديد
                     </button>
-                    <button onclick="editCreatorName()" class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 font-bold text-sm transition shrink-0" title="تعديل اسمك كصانع محتوى">
-                        <i class="fa-solid fa-pen"></i>
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="editCreatorProfile()" class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 font-bold text-sm transition shrink-0"><i class="fa-solid fa-pen ml-1"></i> تعديل القناة</button>
+                        <button onclick="copyCreatorChannelLink()" class="px-4 py-3 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm transition shrink-0"><i class="fa-solid fa-link ml-1"></i> نسخ رابط القناة</button>
+                    </div>
                 </div>
             </section>
 
@@ -671,6 +673,8 @@
         let followersCount = Number.parseInt(safeLoadText('yt_next_followers', '12500'), 10);
         if (!Number.isFinite(followersCount)) followersCount = 12500;
         let creatorName = safeLoadText('yt_next_creator_name', 'أنت (نجم المنصة)') || 'أنت (نجم المنصة)';
+        let creatorHandle = safeLoadText('abdullah_tube_creator_handle', '@creator') || '@creator';
+        let creatorBio = safeLoadText('abdullah_tube_creator_bio', 'مرحباً بك في قناتي على ABDULLAH TUBE.') || 'مرحباً بك في قناتي على ABDULLAH TUBE.';
         let sortMode = safeLoadText('abdullah_tube_sort', 'recent');
         if (!['recent', 'likes', 'title'].includes(sortMode)) sortMode = 'recent';
         let searchScope = safeLoadText('abdullah_tube_search_scope', 'all');
@@ -931,19 +935,45 @@
             const totalLikes = myVids.reduce((sum, video) => sum + (Number(video.likes) || 0), 0);
             const nameEl = document.getElementById('profileName');
             if (nameEl) nameEl.textContent = creatorName;
+            const handleEl = document.getElementById('profileHandle');
+            const bioEl = document.getElementById('profileBio');
+            if (handleEl) handleEl.textContent = creatorHandle;
+            if (bioEl) bioEl.textContent = creatorBio;
             document.getElementById('statVideos').textContent = myVids.length.toLocaleString('ar-EG');
             document.getElementById('statLikes').textContent = totalLikes.toLocaleString('ar-EG');
             document.getElementById('statSaved').textContent = savedVideos.length.toLocaleString('ar-EG');
         }
 
-        function editCreatorName() {
-            const input = prompt('اكتب اسمك الجديد كصانع محتوى مشهور:', creatorName);
-            if (input && input.trim()) {
-                creatorName = input.trim();
-                safeSave('yt_next_creator_name', creatorName);
-                updateCreatorStats();
-                showToast('تم تحديث اسمك بنجاح! ✨');
+        function editCreatorProfile() {
+            const nextName = prompt('اسم القناة:', creatorName);
+            if (nextName === null) return;
+            const nextHandle = prompt('معرّف القناة (مثال: @abdullah):', creatorHandle);
+            if (nextHandle === null) return;
+            const nextBio = prompt('نبذة قصيرة عن القناة:', creatorBio);
+            if (nextBio === null) return;
+            const cleanName = nextName.trim().slice(0, 60);
+            const cleanHandle = nextHandle.trim().replace(/\\s+/g, '').slice(0, 30);
+            const cleanBio = nextBio.trim().slice(0, 180);
+            if (!cleanName || !/^@[A-Za-z0-9_.-]{2,29}$/.test(cleanHandle)) {
+                showToast('أدخل اسم قناة ومعرّفاً يبدأ بـ @ ويحتوي على 2–29 حرفاً أو رقماً.'); return;
             }
+            creatorName = cleanName; creatorHandle = cleanHandle; creatorBio = cleanBio;
+            safeSave('yt_next_creator_name', creatorName);
+            safeSave('abdullah_tube_creator_handle', creatorHandle);
+            safeSave('abdullah_tube_creator_bio', creatorBio);
+            updateCreatorStats(); showToast('تم تحديث ملف القناة على هذا المتصفح.');
+        }
+
+        async function copyCreatorChannelLink() {
+            const link = location.origin + location.pathname + '#channel=' + encodeURIComponent(creatorHandle.slice(1));
+            try {
+                if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(link);
+                else {
+                    const field = document.createElement('textarea'); field.value = link; field.style.position = 'fixed'; field.style.opacity = '0';
+                    document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove();
+                }
+                showToast('تم نسخ الرابط. الملف محلي حالياً وليس عاماً بعد.');
+            } catch (error) { showToast('تعذر نسخ الرابط من هذا المتصفح.'); }
         }
 
         async function startCameraRecording() {
@@ -1641,7 +1671,7 @@
 
         // إتاحة وظائف الأزرار صراحةً للروابط والأزرار المولّدة داخل الصفحة.
         Object.assign(window, {
-            resetView, openAddModal, filterBySidebar, selectCategory, editCreatorName,
+            resetView, openAddModal, filterBySidebar, selectCategory, editCreatorProfile, copyCreatorChannelLink,
             closePlayer, playPrevVideo, playNextVideo, playRandomVideo, deleteCurrentVideo,
             toggleTheaterMode, toggleLike, toggleSaveCurrent, copyVideoLink,
             createAudiencePoll, addComment, saveNote, closeAddModal, startCameraRecording,
