@@ -499,28 +499,69 @@
 
         const categories = ['الكل', 'برمجة', 'تصميم', 'ذكاء اصطناعي', 'ألعاب'];
 
+        // قراءة آمنة للبيانات المحلية حتى لا تتوقف الصفحة بسبب بيانات تالفة.
+        function safeLoadText(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value === null ? fallback : value;
+            } catch (error) {
+                console.warn('تعذر قراءة التخزين المحلي:', key, error);
+                return fallback;
+            }
+        }
+
+        function safeLoadJSON(key, fallback, expectedType) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw === null) return fallback;
+                const value = JSON.parse(raw);
+                const valid = expectedType === 'array'
+                    ? Array.isArray(value)
+                    : expectedType === 'object'
+                        ? value !== null && typeof value === 'object' && !Array.isArray(value)
+                        : true;
+                if (!valid) throw new Error('نوع البيانات المحفوظة غير صحيح');
+                return value;
+            } catch (error) {
+                console.warn('تم تجاهل بيانات محلية تالفة:', key, error);
+                try { localStorage.removeItem(key); } catch (_) {}
+                return fallback;
+            }
+        }
+
+        function safeSave(key, value) {
+            try {
+                safeSave(key, String(value));
+                return true;
+            } catch (error) {
+                console.warn('تعذر حفظ البيانات محلياً:', key, error);
+                return false;
+            }
+        }
+
         // الحالة (State)
         let currentCategory = 'الكل';
         let currentFilter = 'all'; // all, trending, saved, history, profile
         let currentSearch = '';
         let currentVideo = null;
         let isTheaterMode = false;
-        let followersCount = parseInt(localStorage.getItem('yt_next_followers') || '12500', 10);
-        let creatorName = localStorage.getItem('yt_next_creator_name') || 'أنت (نجم المنصة)';
+        let followersCount = Number.parseInt(safeLoadText('yt_next_followers', '12500'), 10);
+        if (!Number.isFinite(followersCount)) followersCount = 12500;
+        let creatorName = safeLoadText('yt_next_creator_name', 'أنت (نجم المنصة)') || 'أنت (نجم المنصة)';
         let sessionLocalUrls = {};
         let mediaRecorder = null;
         let recordedChunks = [];
         let recordedVideoBlob = null;
         let cameraStream = null;
-        let customVideos = JSON.parse(localStorage.getItem('yt_next_custom') || '[]');
+        let customVideos = safeLoadJSON('yt_next_custom', [], 'array');
         let allVideos = [...customVideos, ...videosData];
-        let savedVideos = JSON.parse(localStorage.getItem('yt_next_saved') || '[]');
-        let likedVideos = JSON.parse(localStorage.getItem('yt_next_liked') || '[]');
-        let watchHistory = JSON.parse(localStorage.getItem('yt_next_history') || '[]');
-        let videoNotes = JSON.parse(localStorage.getItem('yt_next_notes') || '{}');
-        let videoComments = JSON.parse(localStorage.getItem('yt_next_comments') || '{}');
-        let audiencePolls = JSON.parse(localStorage.getItem('abdullah_tube_polls') || '{}');
-        let audiencePollVotes = JSON.parse(localStorage.getItem('abdullah_tube_poll_votes') || '{}');
+        let savedVideos = safeLoadJSON('yt_next_saved', [], 'array');
+        let likedVideos = safeLoadJSON('yt_next_liked', [], 'array');
+        let watchHistory = safeLoadJSON('yt_next_history', [], 'array');
+        let videoNotes = safeLoadJSON('yt_next_notes', {}, 'object');
+        let videoComments = safeLoadJSON('yt_next_comments', {}, 'object');
+        let audiencePolls = safeLoadJSON('abdullah_tube_polls', {}, 'object');
+        let audiencePollVotes = safeLoadJSON('abdullah_tube_poll_votes', {}, 'object');
         const categoriesBar = document.getElementById('categoriesBar');
         const videoGrid = document.getElementById('videoGrid');
         const emptyState = document.getElementById('emptyState');
@@ -648,7 +689,7 @@
             const input = prompt('اكتب اسمك الجديد كصانع محتوى مشهور:', creatorName);
             if (input && input.trim()) {
                 creatorName = input.trim();
-                localStorage.setItem('yt_next_creator_name', creatorName);
+                safeSave('yt_next_creator_name', creatorName);
                 updateCreatorStats();
                 showToast('تم تحديث اسمك بنجاح! ✨');
             }
@@ -770,7 +811,7 @@
             currentVideo = video;
             // تحديث سجل المشاهدة
             watchHistory = [videoId, ...watchHistory.filter(id => id !== videoId)].slice(0, 20);
-            localStorage.setItem('yt_next_history', JSON.stringify(watchHistory));
+            safeSave('yt_next_history', JSON.stringify(watchHistory));
 
             const iframeEl = document.getElementById('videoFrame');
             const localEl = document.getElementById('localVideoPlayer');
@@ -820,8 +861,8 @@
             }
             audiencePolls[currentVideo.id] = { question, options, votes: options.map(() => 0) };
             delete audiencePollVotes[currentVideo.id];
-            localStorage.setItem('abdullah_tube_polls', JSON.stringify(audiencePolls));
-            localStorage.setItem('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
+            safeSave('abdullah_tube_polls', JSON.stringify(audiencePolls));
+            safeSave('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
             document.getElementById('pollQuestion').value = '';
             document.getElementById('pollOptions').value = '';
             renderAudiencePoll();
@@ -838,8 +879,8 @@
             if (index < 0 || index >= poll.options.length) return;
             poll.votes[index] = (poll.votes[index] || 0) + 1;
             audiencePollVotes[currentVideo.id] = index;
-            localStorage.setItem('abdullah_tube_polls', JSON.stringify(audiencePolls));
-            localStorage.setItem('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
+            safeSave('abdullah_tube_polls', JSON.stringify(audiencePolls));
+            safeSave('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
             renderAudiencePoll();
             showToast('تم تسجيل صوتك!');
         }
@@ -909,7 +950,7 @@
             if (!currentVideo || !currentVideo.id.startsWith('custom_')) return;
             const idToDelete = currentVideo.id;
             customVideos = customVideos.filter(v => v.id !== idToDelete);
-            localStorage.setItem('yt_next_custom', JSON.stringify(customVideos));
+            safeSave('yt_next_custom', JSON.stringify(customVideos));
             allVideos = [...customVideos, ...videosData];
             closePlayer();
             renderVideos();
@@ -948,7 +989,7 @@
                 savedVideos.push(videoId);
                 showToast('تم الحفظ في قائمة المشاهدة');
             }
-            localStorage.setItem('yt_next_saved', JSON.stringify(savedVideos));
+            safeSave('yt_next_saved', JSON.stringify(savedVideos));
             updateSavedBadge();
             renderVideos();
             if (currentVideo && currentVideo.id === videoId) {
@@ -969,7 +1010,7 @@
             } else {
                 likedVideos.push(id);
             }
-            localStorage.setItem('yt_next_liked', JSON.stringify(likedVideos));
+            safeSave('yt_next_liked', JSON.stringify(likedVideos));
             updatePlayerButtons();
         }
 
@@ -989,7 +1030,7 @@
         function saveNote() {
             if (!currentVideo) return;
             videoNotes[currentVideo.id] = document.getElementById('videoNotes').value;
-            localStorage.setItem('yt_next_notes', JSON.stringify(videoNotes));
+            safeSave('yt_next_notes', JSON.stringify(videoNotes));
             document.getElementById('notesSavedStatus').classList.remove('hidden');
             showToast('تم حفظ الملاحظة محلياً');
         }
@@ -1043,7 +1084,7 @@
             if (!text) return;
             if (!videoComments[currentVideo.id]) videoComments[currentVideo.id] = [];
             videoComments[currentVideo.id].unshift({ text, time: 'الآن' });
-            localStorage.setItem('yt_next_comments', JSON.stringify(videoComments));
+            safeSave('yt_next_comments', JSON.stringify(videoComments));
             input.value = '';
             renderComments();
             showToast('تم إضافة تعليقك');
@@ -1117,12 +1158,12 @@
                 { text: 'مبدع كالعادة! استمر يا بطل 🔥', time: 'الآن' },
                 { text: 'أول مشاهدة وأول لايك لنجم المنصة 🌟', time: 'الآن' }
             ];
-            localStorage.setItem('yt_next_comments', JSON.stringify(videoComments));
+            safeSave('yt_next_comments', JSON.stringify(videoComments));
             followersCount += 120;
-            localStorage.setItem('yt_next_followers', String(followersCount));
+            safeSave('yt_next_followers', String(followersCount));
 
             if (!isLocal) {
-                localStorage.setItem('yt_next_custom', JSON.stringify(customVideos.filter(v => !v.isLocal)));
+                safeSave('yt_next_custom', JSON.stringify(customVideos.filter(v => !v.isLocal)));
             }
             allVideos = [...customVideos, ...videosData];
 
@@ -1146,6 +1187,15 @@
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 2500);
         }
+
+        // إتاحة وظائف الأزرار صراحةً للروابط والأزرار المولّدة داخل الصفحة.
+        Object.assign(window, {
+            resetView, openAddModal, filterBySidebar, selectCategory, editCreatorName,
+            closePlayer, playPrevVideo, playNextVideo, playRandomVideo, deleteCurrentVideo,
+            toggleTheaterMode, toggleLike, toggleSaveCurrent, copyVideoLink,
+            createAudiencePoll, addComment, saveNote, closeAddModal, startCameraRecording,
+            stopCameraRecording, addCustomVideo, openPlayer, toggleSave, voteAudiencePoll
+        });
 
         window.addEventListener('DOMContentLoaded', init);
     </script>
