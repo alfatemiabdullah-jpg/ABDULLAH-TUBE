@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABDULLAH TUBE - منصة الفيديو التفاعلية</title>
+    <meta name="theme-color" content="#08080b">
+    <meta name="description" content="ABDULLAH TUBE — منصة فيديو عربية بهوية سينمائية ومكتبة تفاعلية ومقاطع Shorts.">
+    <title>ABDULLAH TUBE — Future Video Platform</title>
     <!-- تحميل مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- تحميل خط Cairo للغة العربية -->
@@ -1000,7 +1002,7 @@
                 const time = escapeHTML(v.time || '');
                 const id = escapeHTML(v.id);
                 return `
-                    <article onclick="openPlayer('${id}')" class="group cursor-pointer flex flex-col gap-3 rounded-2xl p-1 hover:bg-gray-100/70 dark:hover:bg-white/[0.03] transition">
+                    <article onclick="openPlayer('${id}')" class="cinematic-video-card group cursor-pointer flex flex-col gap-3 rounded-2xl p-2 transition">
                         <div class="relative aspect-video rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-sm group-hover:shadow-xl transition duration-300">
                             <img src="${thumbnail}" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <span class="absolute top-2 right-2 bg-black/65 text-white text-[10px] font-bold px-2 py-1 rounded-lg">${category}</span>
@@ -1465,7 +1467,7 @@
         }
 
         function extractYouTubeId(url) {
-            const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            const match = url.match(/(?:youtube\.com\/(?:shorts|live)\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
             return match ? match[1] : null;
         }
 
