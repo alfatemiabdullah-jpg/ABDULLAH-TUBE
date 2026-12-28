@@ -439,15 +439,15 @@
     </div>
 
     <div id="shortViewer" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-xl p-3 md:p-6 flex items-center justify-center">
-        <div class="w-full max-w-5xl flex flex-col md:flex-row items-center justify-center gap-5 md:gap-10">
+        <div class="w-full max-w-5xl flex flex-col md:flex-row items-center justify-center gap-5 md:gap-10" id="shortViewerGestureArea">
             <div class="flex items-center gap-3 md:hidden w-full max-w-[360px]"><button onclick="closeShortViewer()" class="w-10 h-10 rounded-full bg-white/10 text-white"><i class="fa-solid fa-xmark"></i></button><span class="text-white font-extrabold">ABDULLAH SHORTS</span></div>
             <div class="short-viewer-frame shrink-0"><iframe id="shortViewerFrame" src="" title="مشغل المقطع القصير" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><video id="shortViewerLocal" class="hidden" controls playsinline></video></div>
             <div class="w-full max-w-[360px] text-white flex flex-col gap-4">
                 <div class="hidden md:flex items-center justify-between"><span class="text-xs font-extrabold tracking-[.18em] text-red-300">ABDULLAH SHORTS</span><button onclick="closeShortViewer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition"><i class="fa-solid fa-xmark"></i></button></div>
-                <div><p id="shortViewerChannel" class="text-xs text-gray-400 mb-2"></p><h2 id="shortViewerTitle" class="text-xl font-extrabold leading-relaxed"></h2></div>
+                <div><div class="flex items-center justify-between gap-2 mb-2"><p id="shortViewerChannel" class="text-xs text-gray-400"></p><span id="shortViewerPosition" class="text-[10px] font-bold text-red-300 rounded-full bg-red-500/10 px-2.5 py-1">1 / 1</span></div><h2 id="shortViewerTitle" class="text-xl font-extrabold leading-relaxed"></h2></div>
                 <div class="flex items-center gap-2"><button id="shortLikeBtn" onclick="toggleShortLike()" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-3 text-sm font-bold transition"><i class="fa-regular fa-heart ml-1"></i> إعجاب</button><button id="shortSaveBtn" onclick="toggleShortSave()" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-3 text-sm font-bold transition"><i class="fa-regular fa-bookmark ml-1"></i> حفظ</button></div>
                 <div class="grid grid-cols-2 gap-2"><button onclick="moveShort(-1)" class="rounded-xl border border-white/15 px-4 py-3 text-sm font-bold hover:bg-white/10 transition"><i class="fa-solid fa-arrow-up ml-1"></i> السابق</button><button onclick="moveShort(1)" class="rounded-xl bg-red-600 px-4 py-3 text-sm font-bold hover:bg-red-500 transition">التالي <i class="fa-solid fa-arrow-down mr-1"></i></button></div>
-                <button onclick="openCurrentShortInPlayer()" class="text-xs text-gray-400 hover:text-white transition text-right"><i class="fa-solid fa-up-right-from-square ml-1"></i> فتح صفحة الفيديو الكاملة</button>
+                <button onclick="shareCurrentShort()" class="text-xs text-gray-300 hover:text-white transition text-right"><i class="fa-solid fa-share-nodes ml-1"></i> مشاركة المقطع</button><button onclick="openCurrentShortInPlayer()" class="text-xs text-gray-400 hover:text-white transition text-right"><i class="fa-solid fa-up-right-from-square ml-1"></i> فتح صفحة الفيديو الكاملة</button>
                 <p class="text-[10px] text-gray-500 leading-relaxed">استخدم الأسهم للأعلى والأسفل للتنقل، أو أزرار السابق والتالي. التفاعلات هنا تُحفظ محلياً على هذا المتصفح.</p>
             </div>
         </div>
@@ -789,6 +789,17 @@
             document.getElementById('savedTabBtn').addEventListener('click', () => {
                 filterBySidebar('saved');
             });
+            let shortTouchStartY = null;
+            const shortGestureArea = document.getElementById('shortViewerGestureArea');
+            shortGestureArea.addEventListener('touchstart', event => {
+                if (event.touches.length === 1) shortTouchStartY = event.touches[0].clientY;
+            }, {passive:true});
+            shortGestureArea.addEventListener('touchend', event => {
+                if (shortTouchStartY === null || !currentShortVideo || !event.changedTouches.length) return;
+                const delta = event.changedTouches[0].clientY - shortTouchStartY;
+                shortTouchStartY = null;
+                if (Math.abs(delta) > 65) moveShort(delta < 0 ? 1 : -1);
+            }, {passive:true});
             document.addEventListener('keydown', (event) => {
                 const active = document.activeElement;
                 const typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable);
@@ -1143,6 +1154,21 @@
             document.getElementById('shortViewerChannel').textContent = video.channel || '';
             document.getElementById('shortViewer').classList.remove('hidden');
             updateShortActions();
+            const shorts = getShortVideos();
+            const position = shorts.findIndex(item => item.id === video.id) + 1;
+            document.getElementById('shortViewerPosition').textContent = `${position} / ${shorts.length}`;
+        }
+
+        async function shareCurrentShort() {
+            if (!currentShortVideo) return;
+            const video = currentShortVideo;
+            const url = video.youtubeId ? `https://www.youtube.com/shorts/${video.youtubeId}` : '';
+            if (!url) { showToast('هذا المقطع محلي ولا يملك رابط مشاركة عام بعد.'); return; }
+            try {
+                if (navigator.share) await navigator.share({title:video.title || 'ABDULLAH SHORTS',url});
+                else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url); showToast('تم نسخ رابط Shorts'); }
+                else { const field=document.createElement('textarea'); field.value=url; field.style.position='fixed'; field.style.opacity='0'; document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove(); showToast('تم نسخ رابط Shorts'); }
+            } catch(error) { if (error && error.name !== 'AbortError') showToast('تعذرت المشاركة من هذا المتصفح.'); }
         }
 
         function closeShortViewer() {
