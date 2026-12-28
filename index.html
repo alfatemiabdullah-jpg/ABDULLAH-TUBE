@@ -1,53 +1,1000 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0f"><title>ABDULLAH TUBE</title>
-<style>
-:root{--bg:#0b0b0f;--panel:#15151c;--panel2:#20202a;--text:#f5f5f7;--muted:#a2a2ad;--accent:#27c98b;--line:#292933}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.top{height:68px;position:sticky;top:0;z-index:5;background:#101016ed;backdrop-filter:blur(14px);display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:900;white-space:nowrap}.brand b{color:var(--accent)}.search{display:flex;max-width:620px;flex:1;margin:auto}.search input{width:100%;background:#20202a;border:1px solid #343440;border-radius:0 24px 24px 0;padding:12px 18px;color:white;outline:none}.search button{background:#292933;border-radius:24px 0 0 24px;padding:0 22px}.topbtn,.pill{background:var(--panel2);border-radius:22px;padding:10px 16px}.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}aside{padding:20px 12px;border-left:1px solid var(--line);position:sticky;top:68px;height:calc(100vh - 68px)}.nav{display:flex;gap:13px;align-items:center;padding:13px 14px;border-radius:12px;color:#ddd;background:transparent;width:100%;text-align:right}.nav:hover,.nav.active{background:#25252f}.nav .ic{width:24px;text-align:center}.side-title{color:var(--muted);font-size:12px;padding:22px 14px 7px}.main{padding:24px;min-width:0}.chips{display:flex;gap:10px;overflow:auto;padding-bottom:22px}.chip{white-space:nowrap;background:#24242e;padding:9px 17px;border-radius:10px}.chip.active{background:#e9fff6;color:#0c3426}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:26px 18px}.video{min-width:0;cursor:pointer}.thumb{height:150px;border-radius:14px;background:linear-gradient(135deg,#153c35,#27234c);position:relative;overflow:hidden;display:grid;place-items:center;font-size:40px}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent,#0005)}.duration{position:absolute;bottom:8px;left:8px;background:#000b;padding:4px 7px;border-radius:5px;font-size:12px;z-index:1}.vtitle{font-weight:700;line-height:1.5;margin:10px 0 6px}.meta{color:var(--muted);font-size:13px;line-height:1.8}.channel-icon{width:37px;height:37px;border-radius:50%;background:#263b36;display:grid;place-items:center;flex:none}.vrow{display:flex;gap:10px}.empty{text-align:center;color:var(--muted);padding:60px 15px}.hidden{display:none!important}.watch{max-width:1050px;margin:auto}.player{width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;display:grid;place-items:center;overflow:hidden}.player video,.player iframe{width:100%;height:100%;border:0}.player-placeholder{color:#aaa;text-align:center}.watch h2{line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.desc{background:var(--panel);padding:16px;border-radius:14px;color:#ddd;line-height:1.8}.modal-bg{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:16px}.modal{background:#191922;border:1px solid #353541;border-radius:18px;padding:24px;width:min(500px,100%)}.modal input,.modal textarea{width:100%;padding:12px;margin:8px 0 14px;border-radius:9px;border:1px solid #41414d;background:#101016;color:white}.primary{background:var(--accent);color:#062419;font-weight:bold;border-radius:22px;padding:11px 20px}.secondary{background:#292933;border-radius:22px;padding:11px 18px}.comment{padding:12px 0;border-bottom:1px solid var(--line)}.toast{position:fixed;bottom:20px;left:20px;background:#1e3e32;padding:13px 18px;border-radius:12px;z-index:20}
-@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:fixed;bottom:0;top:auto;height:60px;width:100%;z-index:6;background:#111118;display:flex;justify-content:space-around;padding:5px;border:0;border-top:1px solid var(--line)}aside .side-title,aside .extra{display:none}aside .nav{width:auto;display:grid;gap:2px;text-align:center;font-size:10px;padding:5px}.nav .ic{width:auto}.main{padding:16px 13px 78px}.top{padding:0 12px;gap:9px}.brand{font-size:16px}.topbtn{padding:9px}.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px 12px}.thumb{height:110px}.search input{min-width:0;padding:10px}.search button{padding:0 12px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABDULLAH TUBE - منصة الفيديو التفاعلية</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#ff0033',
+                            600: '#e6002e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
-<body>
-<header class="top"><div class="brand">▶ <b>ABDULLAH</b> TUBE</div><div class="search"><input id="searchInput" placeholder="ابحث عن فيديوهات..." aria-label="بحث"><button id="searchBtn">⌕</button></div><button class="topbtn" id="uploadTop">＋ رفع</button></header>
-<div class="layout">
-<aside>
-<button class="nav active" data-page="home"><span class="ic">⌂</span> الرئيسية</button>
-<button class="nav" data-page="shorts"><span class="ic">▣</span> مقاطع قصيرة</button>
-<button class="nav" data-page="subscriptions"><span class="ic">▤</span> الاشتراكات</button>
-<div class="side-title">مكتبتي</div>
-<button class="nav" data-page="history"><span class="ic">◷</span> سجل المشاهدة</button>
-<button class="nav" data-page="liked"><span class="ic">♡</span> الفيديوهات المعجب بها</button>
-<div class="side-title extra">ABDULLAH TECHNOLOGIES</div>
-<button class="nav extra" data-page="about"><span class="ic">ⓘ</span> حول المنصة</button>
-</aside>
-<main class="main">
-<section id="homePage"><div class="chips" id="chips"><button class="chip active" data-cat="الكل">الكل</button><button class="chip" data-cat="تعليم">تعليم</button><button class="chip" data-cat="ألعاب">ألعاب</button><button class="chip" data-cat="تقنية">تقنية</button><button class="chip" data-cat="ترفيه">ترفيه</button><button class="chip" data-cat="رياضة">رياضة</button></div><div class="grid" id="videoGrid"></div></section>
-<section id="watchPage" class="watch hidden"></section>
-<section id="aboutPage" class="hidden"><h1>عن ABDULLAH TUBE</h1><p class="meta">منصة فيديوهات تجريبية من ABDULLAH TECHNOLOGIES. شاهد الفيديوهات وأضف مقاطعك المحلية إلى هذه النسخة الأولية.</p><div class="desc">هذه نسخة أولية تعمل في المتصفح. تسجيل الحسابات والمزامنة والتخزين السحابي والبث العام تحتاج إلى خادم وقاعدة بيانات وتخزين فيديوهات في مرحلة لاحقة.</div></section>
-</main></div>
-<div id="modalBg" class="modal-bg hidden"><div class="modal"><h2>رفع فيديو جديد</h2><label>عنوان الفيديو</label><input id="videoTitle" placeholder="اكتب عنواناً واضحاً"><label>اسم القناة</label><input id="channelName" placeholder="قناتي"><label>التصنيف</label><input id="videoCategory" placeholder="تعليم، ألعاب، تقنية..."><label>اختر ملف فيديو من جهازك</label><input id="videoFile" type="file" accept="video/*"><p class="meta">الفيديو يبقى محلياً على هذا الجهاز في هذه النسخة، ولا يتم رفعه إلى الإنترنت.</p><button class="primary" id="publishBtn">إضافة إلى الصفحة</button> <button class="secondary" id="closeModal">إلغاء</button></div></div>
-<div id="toast" class="toast hidden"></div>
-<script>
-const seed=[
-{ id:1,title:"مرحباً بك في ABDULLAH TUBE",channel:"ABDULLAH TECHNOLOGIES",category:"تقنية",duration:"0:30",emoji:"▶️",views:"ابدأ رحلتك",desc:"أهلاً بك في منصتك الجديدة لمشاركة الفيديوهات."},
-{ id:2,title:"كيف تبدأ تعلم البرمجة من الصفر؟",channel:"عالم التقنية",category:"تعليم",duration:"8:24",emoji:"💻",views:"درس للمبتدئين",desc:"خطوات بسيطة تساعدك على دخول عالم البرمجة."},
-{ id:3,title:"أفضل ألعاب المتصفح الممتعة",channel:"Game Zone",category:"ألعاب",duration:"12:10",emoji:"🎮",views:"اكتشف ألعاباً",desc:"أفكار وتجارب ألعاب تعمل في المتصفح."},
-{ id:4,title:"أفكار تقنية وإبداعية للمستقبل",channel:"مبدعون",category:"تقنية",duration:"6:45",emoji:"🚀",views:"تقنية وإبداع",desc:"استكشف أفكاراً تقنية جديدة."},
-{ id:5,title:"وقت المرح والتحديات",channel:"وقت الترفيه",category:"ترفيه",duration:"4:18",emoji:"✨",views:"لحظات ممتعة",desc:"محتوى ترفيهي خفيف."},
-{ id:6,title:"تعلم مهارة جديدة كل يوم",channel:"أكاديمية المعرفة",category:"تعليم",duration:"9:02",emoji:"📚",views:"تعلم باستمرار",desc:"التعلم رحلة تبدأ بخطوة."}
-];
-let videos=[...seed],liked=new Set(),history=[],current=null,activeCat="الكل",localUrls=[];
-const $=id=>document.getElementById(id);
-function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
-function render(){const q=$("searchInput").value.trim().toLowerCase();let list=videos.filter(v=>(activeCat==="الكل"||v.category===activeCat)&&(!q||(v.title+" "+v.channel+" "+v.category).toLowerCase().includes(q)));$("videoGrid").innerHTML=list.length?list.map(v=>'<article class="video" data-id="'+v.id+'"><div class="thumb" style="background:linear-gradient(135deg,'+color(v.id)+')"><span>'+v.emoji+'</span><small class="duration">'+v.duration+'</small></div><div class="vrow"><div class="channel-icon">'+v.channel.slice(0,1)+'</div><div><div class="vtitle">'+esc(v.title)+'</div><div class="meta">'+esc(v.channel)+'<br>'+esc(v.views||"فيديو")+' • '+esc(v.category)+'</div></div></div></article>').join(""):'<div class="empty">لا توجد فيديوهات مطابقة. جرّب كلمة بحث أخرى.</div>';document.querySelectorAll(".video").forEach(el=>el.onclick=()=>openVideo(+el.dataset.id))}
-function color(id){return id%3===0?"#462a67,#153b39":id%3===1?"#155448,#25234b":"#563b28,#202c50"}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function page(name){$("homePage").classList.toggle("hidden",name!=="home");$("watchPage").classList.add("hidden");$("aboutPage").classList.toggle("hidden",name!=="about");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===name));if(name==="liked"){activeCat="الكل";$("searchInput").value="";$("videoGrid").innerHTML=videos.filter(v=>liked.has(v.id)).map(cardHTML).join("")||'<div class="empty">لم تضف إعجابات بعد.</div>';document.querySelectorAll(".video").forEach(el=>el.onclick=()=>openVideo(+el.dataset.id));$("homePage").classList.remove("hidden")}else if(name==="history"){ $("videoGrid").innerHTML=history.map(id=>videos.find(v=>v.id===id)).filter(Boolean).map(cardHTML).join("")||'<div class="empty">سجل المشاهدة فارغ.</div>';document.querySelectorAll(".video").forEach(el=>el.onclick=()=>openVideo(+el.dataset.id));$("homePage").classList.remove("hidden")}else if(name==="subscriptions"||name==="shorts"){toast("هذه الميزة ستضاف في تحديث قادم.");render()}else if(name==="home")render()}
-function cardHTML(v){return '<article class="video" data-id="'+v.id+'"><div class="thumb"><span>'+v.emoji+'</span><small class="duration">'+v.duration+'</small></div><div class="vtitle">'+esc(v.title)+'</div><div class="meta">'+esc(v.channel)+' • '+esc(v.category)+'</div></article>'}
-function openVideo(id){const v=videos.find(x=>x.id===id);if(!v)return;current=v;history=[id,...history.filter(x=>x!==id)];$("homePage").classList.add("hidden");$("aboutPage").classList.add("hidden");$("watchPage").classList.remove("hidden");let player=v.url?'<video controls autoplay src="'+v.url+'"></video>':'<div class="player-placeholder"><div style="font-size:54px">▶</div><p>معاينة الفيديو</p><small>أضف فيديو من جهازك عبر زر رفع لتشغيله هنا.</small></div>';$("watchPage").innerHTML='<div class="player">'+player+'</div><h2>'+esc(v.title)+'</h2><div class="vrow" style="align-items:center"><div class="channel-icon">'+v.channel.slice(0,1)+'</div><div><b>'+esc(v.channel)+'</b><div class="meta">'+esc(v.category)+'</div></div></div><div class="actions"><button class="pill" id="likeBtn">'+(liked.has(id)?"♥":"♡")+' إعجاب ('+(liked.has(id)?"1":"0")+')</button><button class="pill" id="shareBtn">↗ مشاركة</button><button class="pill" id="backBtn">← رجوع</button></div><div class="desc">'+esc(v.desc||"استمتع بمشاهدة الفيديو.")+'</div><h3>التعليقات</h3><div class="vrow"><input id="commentInput" placeholder="أضف تعليقاً..." style="flex:1;background:#20202a;color:white;border:1px solid #393945;border-radius:20px;padding:12px"><button class="primary" id="commentBtn">إرسال</button></div><div id="comments"><p class="meta">لا توجد تعليقات بعد في هذه النسخة.</p></div>'; $("likeBtn").onclick=()=>{liked.has(id)?liked.delete(id):liked.add(id);openVideo(id)};$("shareBtn").onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(location.href+"#video-"+id).then(()=>toast("تم نسخ رابط الصفحة"));else toast("انسخ رابط الصفحة من المتصفح")};$("backBtn").onclick=()=>page("home");$("commentBtn").onclick=()=>{let t=$("commentInput").value.trim();if(!t)return;$("comments").innerHTML='<div class="comment">'+esc(t)+'<div class="meta">أنت • الآن</div></div>'+$("comments").innerHTML;$("commentInput").value=""}}
-$("uploadTop").onclick=()=>$("modalBg").classList.remove("hidden");$("closeModal").onclick=()=>$("modalBg").classList.add("hidden");
-$("publishBtn").onclick=()=>{const file=$("videoFile").files[0],title=$("videoTitle").value.trim();if(!file||!title){toast("اكتب عنواناً واختر ملف فيديو.");return}const url=URL.createObjectURL(file);localUrls.push(url);videos.unshift({id:Date.now(),title,channel:$("channelName").value.trim()||"قناتي",category:$("videoCategory").value.trim()||"أخرى",duration:"محلي",emoji:"🎬",views:"على هذا الجهاز",url,desc:"فيديو أضفته من جهازك."});$("modalBg").classList.add("hidden");$("videoTitle").value="";$("videoFile").value="";render();toast("تمت إضافة الفيديو لهذه الجلسة.")};
-$("searchBtn").onclick=()=>{page("home");render()};$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){page("home");render()}});$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>page(n.dataset.page));render();
-</script></body></html>
+<body class="bg-gray-50 text-gray-900 dark:bg-[#0f0f0f] dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-[#0f0f0f]/90 backdrop-blur-md border-b border-gray-200 dark:border-white/10 px-4 py-2.5">
+        <div class="max-w-[1920px] mx-auto flex items-center justify-between gap-4">
+            
+            <!-- الشعار وزر القائمة -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button id="menuBtn" class="p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition" title="القائمة">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <a href="#" onclick="resetView()" class="flex items-center gap-2 group">
+                    <div class="w-9 h-7 bg-gradient-to-br from-red-500 to-rose-700 rounded-lg flex items-center justify-center shadow-lg shadow-red-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-play text-white text-xs"></i>
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight hidden sm:inline">ABDULLAH <span class="text-red-500 text-sm font-bold px-1.5 py-0.5 bg-red-500/10 rounded-md">TUBE</span></span>
+                </a>
+            </div>
+
+            <!-- شريط البحث الذكي -->
+            <div class="flex-1 max-w-2xl">
+                <div class="relative flex items-center">
+                    <input type="text" id="searchInput" placeholder="ابحث عن فيديو، قناة، أو موضوع..."
+                        class="w-full bg-gray-100 dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-full py-2.5 pr-5 pl-12 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition placeholder:text-gray-400">
+                    <button id="clearSearchBtn" class="hidden absolute left-12 text-gray-400 hover:text-gray-600 dark:hover:text-white p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <button id="searchBtn" class="absolute left-1.5 p-2 rounded-full bg-gray-200/70 dark:bg-white/10 hover:bg-red-500 hover:text-white transition" title="بحث">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم (إضافة فيديو، الوضع الليلي، المحفوظات، الحساب) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openAddModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white text-xs font-bold transition" title="إضافة فيديو">
+                    <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">نشر فيديو</span>
+                </button>
+                <button id="themeToggle" class="p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition" title="تبديل المظهر">
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg text-amber-400"></i>
+                </button>
+                <button id="savedTabBtn" class="relative p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition" title="المحفوظات">
+                    <i class="fa-regular fa-bookmark text-lg"></i>
+                    <span id="savedBadge" class="hidden absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+                <div onclick="filterBySidebar('profile')" class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm cursor-pointer shadow-md ring-2 ring-blue-500/50" title="ملفي الشخصي (صانع محتوى)">
+                    أ
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="flex flex-1 max-w-[1920px] w-full mx-auto relative">
+        
+        <!-- القائمة الجانبية (Sidebar) -->
+        <aside id="sidebar" class="hidden lg:flex flex-col w-60 shrink-0 border-l border-gray-200 dark:border-white/10 bg-white dark:bg-[#0f0f0f] p-3 gap-1 sticky top-[61px] h-[calc(100vh-61px)] overflow-y-auto transition-all duration-300">
+            <button onclick="filterBySidebar('all')" class="sidebar-btn active flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/10 font-semibold text-sm transition">
+                <i class="fa-solid fa-house w-5 text-center text-red-500"></i> الرئيسية
+            </button>
+            <button onclick="filterBySidebar('profile')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
+                <i class="fa-solid fa-star w-5 text-center text-amber-400"></i> ملفي (صانع محتوى)
+            </button>
+            <button onclick="filterBySidebar('trending')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
+                <i class="fa-solid fa-fire w-5 text-center"></i> الأكثر رواجاً
+            </button>
+            <button onclick="filterBySidebar('saved')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
+                <i class="fa-solid fa-bookmark w-5 text-center"></i> قائمة المشاهدة
+            </button>
+            <button onclick="filterBySidebar('history')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> سجل المشاهدة
+            </button>
+            
+            <div class="my-3 border-t border-gray-200 dark:border-white/10"></div>
+            <p class="px-4 text-xs font-bold text-gray-500 dark:text-gray-400 mb-1">استكشف الأقسام</p>
+            
+            <button onclick="selectCategory('برمجة')" class="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-sm transition">
+                <i class="fa-solid fa-code w-5 text-center text-blue-500"></i> برمجة وتقنية
+            </button>
+            <button onclick="selectCategory('تصميم')" class="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-sm transition">
+                <i class="fa-solid fa-pen-nib w-5 text-center text-purple-500"></i> تصميم وإبداع
+            </button>
+            <button onclick="selectCategory('ذكاء اصطناعي')" class="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-sm transition">
+                <i class="fa-solid fa-microchip w-5 text-center text-emerald-500"></i> ذكاء اصطناعي
+            </button>
+            <button onclick="selectCategory('ألعاب')" class="flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 text-sm transition">
+                <i class="fa-solid fa-gamepad w-5 text-center text-amber-500"></i> ألعاب وترفيه
+            </button>
+
+            <div class="mt-auto p-3 rounded-2xl bg-gradient-to-br from-red-500/10 to-purple-500/10 border border-red-500/20">
+                <p class="text-xs font-bold text-red-500 mb-1">✨ ميزات النسخة المطورة</p>
+                <ul class="text-[11px] text-gray-600 dark:text-gray-400 space-y-1 leading-relaxed">
+                    <li>• تدوين ملاحظات داخل المشغل</li>
+                    <li>• وضع التركيز (Theater Mode)</li>
+                    <li>• تصفية فورية وسريعة جداً</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- منطقة العرض الرئيسية -->
+        <main class="flex-1 min-w-0 p-4 md:p-6">
+            
+            <!-- شريط التصنيفات السريع -->
+            <div id="categoriesBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2">
+                <!-- يتم توليد الأزرار بواسطة JavaScript -->
+            </div>
+
+            <!-- بطاقة الملف الشخصي للمشهور / صانع المحتوى -->
+            <section id="creatorProfileSection" class="hidden mb-6">
+                <div class="bg-gradient-to-l from-indigo-600/20 via-purple-600/20 to-red-600/20 border border-gray-200 dark:border-white/10 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white text-3xl font-extrabold shadow-xl ring-4 ring-white/20">
+                            أ
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-center sm:justify-start gap-2">
+                                <h2 id="profileName" class="text-2xl font-extrabold">أنت (نجم المنصة)</h2>
+                                <i class="fa-solid fa-circle-check text-blue-500 text-lg" title="حساب مشهور موثق"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">صانع محتوى حصري على YouTube Next • يمكنك رفع فيديوهاتك وزيادة متابعيك داخل التطبيق</p>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3 text-xs font-bold">
+                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-users text-blue-500 ml-1"></i> <span id="statFollowers">12,500</span> متابع</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-eye text-emerald-500 ml-1"></i> <span id="statViews">0</span> مشاهدة</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-heart text-red-500 ml-1"></i> <span id="statLikes">0</span> إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openAddModal()" class="px-6 py-3 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm shadow-lg shadow-red-500/30 transition shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-up ml-1"></i> نشر فيديو جديد
+                    </button>
+                    <button onclick="editCreatorName()" class="px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 font-bold text-sm transition shrink-0" title="تعديل اسمك كصانع محتوى">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- قسم مشغل الفيديو (يظهر عند اختيار فيديو) -->
+            <section id="playerSection" class="hidden mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <button onclick="closePlayer()" class="flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-gray-200/70 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للفيديوهات
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="playPrevVideo()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-gray-200/70 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition flex items-center gap-1.5" title="الفيديو السابق">
+                            <i class="fa-solid fa-forward-step"></i> <span class="hidden sm:inline">السابق</span>
+                        </button>
+                        <button onclick="playNextVideo()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-gray-200/70 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition flex items-center gap-1.5" title="الفيديو التالي">
+                            <span class="hidden sm:inline">التالي</span> <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button onclick="playRandomVideo()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-gray-200/70 dark:bg-white/10 hover:bg-red-500 hover:text-white transition flex items-center gap-1.5" title="تشغيل عشوائي">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </button>
+                        <button id="deleteCustomBtn" onclick="deleteCurrentVideo()" class="hidden text-xs font-semibold px-3 py-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition flex items-center gap-1.5" title="حذف الفيديو">
+                            <i class="fa-solid fa-trash"></i> <span class="hidden sm:inline">حذف</span>
+                        </button>
+                        <button id="theaterBtn" onclick="toggleTheaterMode()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-gray-200/70 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition flex items-center gap-2">
+                            <i class="fa-solid fa-expand"></i> <span>وضع التركيز</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="playerLayout" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- الفيديو والمعلومات -->
+                    <div id="playerMainCol" class="lg:col-span-2 flex flex-col gap-4">
+                        <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                            <iframe id="videoFrame" class="w-full h-full" src="" title="مشغل الفيديو" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <video id="localVideoPlayer" class="hidden w-full h-full object-contain bg-black" controls autoplay></video>
+                        </div>
+
+                        <div class="bg-white dark:bg-[#1a1a1a] p-5 rounded-2xl border border-gray-200 dark:border-white/10">
+                            <h1 id="playerTitle" class="text-lg md:text-xl font-bold mb-3 leading-snug"></h1>
+                            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-white/10">
+                                <div class="flex items-center gap-3">
+                                    <img id="playerChannelImg" src="" alt="القناة" class="w-11 h-11 rounded-full object-cover bg-gray-200 dark:bg-gray-800">
+                                    <div>
+                                        <p id="playerChannel" class="font-bold text-sm"></p>
+                                        <p id="playerMeta" class="text-xs text-gray-500 dark:text-gray-400"></p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button id="likeBtn" onclick="toggleLike()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-sm font-semibold transition">
+                                        <i class="fa-regular fa-thumbs-up"></i> <span id="likeCount">0</span>
+                                    </button>
+                                    <button id="savePlayerBtn" onclick="toggleSaveCurrent()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-sm font-semibold transition">
+                                        <i class="fa-regular fa-bookmark"></i> <span>حفظ</span>
+                                    </button>
+                                    <button onclick="copyVideoLink()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-sm font-semibold transition">
+                                        <i class="fa-solid fa-share-nodes"></i> مشاركة
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="playerDesc" class="text-sm text-gray-600 dark:text-gray-300 mt-4 leading-relaxed"></p>
+                            <!-- الميزة الحصرية: قرار الجمهور -->
+                            <section id="audienceDecision" class="mt-5 rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 via-fuchsia-500/5 to-red-500/10 p-4">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center"><i class="fa-solid fa-people-group"></i></span>
+                                    <div><h3 class="font-extrabold text-sm">قرار الجمهور</h3><p class="text-[11px] text-gray-500 dark:text-gray-400">الفيديو لا يُشاهد فقط… الجمهور يشارك في قراره!</p></div>
+                                </div>
+                                <div id="pollDisplay" class="mt-3"></div>
+                                <div id="pollCreator" class="mt-3 border-t border-violet-500/20 pt-3">
+                                    <p class="text-xs font-bold mb-2">أنشئ سؤالاً لجمهورك</p>
+                                    <input id="pollQuestion" maxlength="120" placeholder="مثلاً: ماذا تريدون أن أفعل في الجزء القادم؟" class="w-full mb-2 rounded-xl border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-black/20 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-violet-500">
+                                    <textarea id="pollOptions" rows="2" maxlength="240" placeholder="اكتب خيارين إلى أربعة، وافصل بينها بفاصلة
+مثال: الخيار الأول، الخيار الثاني" class="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-black/20 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-violet-500 resize-y"></textarea>
+                                    <button onclick="createAudiencePoll()" class="mt-2 w-full rounded-xl bg-violet-600 hover:bg-violet-700 text-white py-2.5 text-xs font-bold transition"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i> نشر سؤال الجمهور</button>
+                                </div>
+                                <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-2">نسخة تجريبية: تُحفظ الأصوات على هذا المتصفح فقط، ولا تتزامن بعد بين أجهزة المستخدمين.</p>
+                            </section>
+                        </div>
+
+                        <!-- قسم التعليقات التفاعلي -->
+                        <div class="bg-white dark:bg-[#1a1a1a] p-5 rounded-2xl border border-gray-200 dark:border-white/10">
+                            <h3 class="font-bold text-sm mb-4 flex items-center gap-2">
+                                <i class="fa-regular fa-comments text-red-500"></i> التعليقات (<span id="commentsCount">0</span>)
+                            </h3>
+                            <div class="flex gap-3 mb-5">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shrink-0">أ</div>
+                                <input type="text" id="commentInput" placeholder="أضف تعليقاً..."
+                                    class="flex-1 bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                                <button onclick="addComment()" class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold transition">
+                                    إرسال
+                                </button>
+                            </div>
+                            <div id="commentsList" class="space-y-3">
+                                <!-- يتم توليد التعليقات بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- لوحة الملاحظات الذكية + فيديوهات مقترحة -->
+                    <div id="notesCol" class="flex flex-col gap-4">
+                        <div class="bg-white dark:bg-[#1a1a1a] p-4 rounded-2xl border border-gray-200 dark:border-white/10 flex flex-col min-h-[260px]">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-note-sticky text-amber-400"></i> ملاحظاتك على هذا الفيديو
+                                </h3>
+                                <span id="notesSavedStatus" class="text-[11px] text-emerald-500 hidden">تم الحفظ ✓</span>
+                            </div>
+                            <textarea id="videoNotes" placeholder="دوّن أفكارك أو النقاط المهمة أثناء المشاهدة... (تُحفظ تلقائياً)"
+                                class="flex-1 w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 resize-none leading-relaxed"></textarea>
+                            <button onclick="saveNote()" class="mt-3 w-full py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold text-sm transition shadow-lg shadow-red-500/20">
+                                حفظ الملاحظة
+                            </button>
+                        </div>
+
+                        <!-- قائمة الفيديوهات المقترحة داخل المشغل -->
+                        <div class="bg-white dark:bg-[#1a1a1a] p-4 rounded-2xl border border-gray-200 dark:border-white/10 flex flex-col gap-3">
+                            <h3 class="font-bold text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-list-ul text-red-500"></i> التالي للمشاهدة
+                            </h3>
+                            <div id="upNextList" class="flex flex-col gap-2.5 max-h-[360px] overflow-y-auto pl-1">
+                                <!-- يتم توليد القائمة بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- شبكة الفيديوهات -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="sectionHeading" class="text-lg font-bold">مقترحات لك</h2>
+                    <span id="resultsCount" class="text-xs text-gray-500 dark:text-gray-400"></span>
+                </div>
+                <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- يتم توليد بطاقات الفيديو بواسطة JavaScript -->
+                </div>
+                <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-video-slash text-2xl text-gray-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">لا توجد نتائج مطابقة</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">جرب البحث بكلمة مختلفة أو اختر تصنيفاً آخر.</p>
+                    <button onclick="resetView()" class="px-5 py-2 rounded-full bg-red-500 text-white text-sm font-semibold hover:bg-red-600 transition">عرض كل الفيديوهات</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- رسالة إشعار (Toast) بدلاً من alert() -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-500"></i>
+        <span id="toastMsg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- نافذة إضافة فيديو جديد (Modal) -->
+    <div id="addVideoModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1a1a1a] w-full max-w-md rounded-2xl p-6 border border-gray-200 dark:border-white/10 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg">نشر فيديو خاص بك</h3>
+                <button onclick="closeAddModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">ارفع فيديو من جهازك (MP4 / WebM)</label>
+                    <input type="file" id="newVideoFile" accept="video/*" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-xs">
+                </div>
+                <div class="bg-red-500/5 border border-red-500/20 rounded-xl p-3 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-red-500"><i class="fa-solid fa-video ml-1"></i> أو صوّر فيديو الآن داخل التطبيق</span>
+                        <span id="recIndicator" class="hidden text-[10px] font-bold text-red-500 animate-pulse">● جاري التسجيل</span>
+                    </div>
+                    <video id="cameraPreview" class="hidden w-full aspect-video bg-black rounded-lg object-cover" autoplay muted playsinline></video>
+                    <div class="flex gap-2">
+                        <button type="button" id="startCamBtn" onclick="startCameraRecording()" class="flex-1 py-1.5 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-circle-dot ml-1"></i> بدء التصوير
+                        </button>
+                        <button type="button" id="stopCamBtn" onclick="stopCameraRecording()" class="hidden flex-1 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-900 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-stop ml-1"></i> إيقاف وحفظ
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center text-[11px] text-gray-400">— أو ضع رابط YouTube (اختياري) —</div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">رابط الفيديو (YouTube URL)</label>
+                    <input type="text" id="newVideoUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">عنوان الفيديو</label>
+                    <input type="text" id="newVideoTitle" placeholder="مثال: شرح تطوير الويب" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">اسم القناة</label>
+                        <input type="text" id="newVideoChannel" placeholder="قناتي" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">التصنيف</label>
+                        <select id="newVideoCategory" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                            <option value="برمجة">برمجة</option>
+                            <option value="تصميم">تصميم</option>
+                            <option value="ذكاء اصطناعي">ذكاء اصطناعي</option>
+                            <option value="ألعاب">ألعاب</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="addCustomVideo()" class="w-full mt-2 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm transition">
+                    إضافة للمكتبة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات تجريبية للفيديوهات (مع روابط YouTube Embed حقيقية ومصادر آمنة)
+        const videosData = [
+            {
+                id: 'v1',
+                youtubeId: 'dQw4w9WgXcQ',
+                title: 'كيف تبني تطبيق ويب احترافي من الصفر في 2026؟ دليل شامل',
+                channel: 'أكاديمية المبرمجين العرب',
+                views: '142 ألف مشاهدة',
+                time: 'منذ يومين',
+                duration: '18:45',
+                category: 'برمجة',
+                trending: true,
+                likes: 8420,
+                thumbnail: 'https://placehold.co/640x360/1e293b/38bdf8?text=Web+Development+2026',
+                avatar: 'https://placehold.co/100x100/0284c7/ffffff?text=A',
+                description: 'في هذا الدرس العملي سنتعلم أحدث تقنيات تطوير الويب وكيفية تصميم واجهات سريعة ومتجاوبة تعمل على جميع الأجهزة بكفاءة عالية.'
+            },
+            {
+                id: 'v2',
+                youtubeId: 'M7lc1UVf-VE',
+                title: 'أسرار تصميم واجهات المستخدم UI/UX التي تجذب الزوار فوراً',
+                channel: 'استوديو الإبداع الرقمي',
+                views: '98 ألف مشاهدة',
+                time: 'منذ 4 أيام',
+                duration: '12:30',
+                category: 'تصميم',
+                trending: true,
+                likes: 6150,
+                thumbnail: 'https://placehold.co/640x360/3b0764/e879f9?text=UI%2FUX+Design+Secrets',
+                avatar: 'https://placehold.co/100x100/9333ea/ffffff?text=D',
+                description: 'تعرف على قواعد التباين اللوني، الخطوط المريحة للعين، وكيفية بناء تجربة مستخدم سلسة تزيد من تفاعل زوار موقعك.'
+            },
+            {
+                id: 'v3',
+                youtubeId: 'aqz-KE-bpKQ',
+                title: 'مستقبل الذكاء الاصطناعي: كيف سيغير حياتنا وعملنا؟',
+                channel: 'عالم التقنية الحديثة',
+                views: '310 ألف مشاهدة',
+                time: 'منذ أسبوع',
+                duration: '24:10',
+                category: 'ذكاء اصطناعي',
+                trending: true,
+                likes: 19200,
+                thumbnail: 'https://placehold.co/640x360/064e3b/34d399?text=AI+Future+Guide',
+                avatar: 'https://placehold.co/100x100/059669/ffffff?text=AI',
+                description: 'تحليل عميق لأحدث تطورات الذكاء الاصطناعي التوليدي والأدوات التي تساعد المبرمجين والمصممين على مضاعفة إنتاجيتهم.'
+            },
+            {
+                id: 'v4',
+                youtubeId: 'YE7VzlLtp-4',
+                title: 'أفضل ألعاب العالم المفتوح التي يجب عليك تجربتها هذا العام',
+                channel: 'جيمرز بالعربي',
+                views: '215 ألف مشاهدة',
+                time: 'منذ 5 أيام',
+                duration: '15:20',
+                category: 'ألعاب',
+                trending: false,
+                likes: 11300,
+                thumbnail: 'https://placehold.co/640x360/451a03/fbbf24?text=Top+Open+World+Games',
+                avatar: 'https://placehold.co/100x100/d97706/ffffff?text=G',
+                description: 'مراجعة شاملة لأقوى ألعاب العالم المفتوح من حيث القصة، الرسوميات، وأسلوب اللعب.'
+            },
+            {
+                id: 'v5',
+                youtubeId: 'jNQXAC9IVRw',
+                title: 'تعلم JavaScript الحديثة في فيديو واحد فقط (تطبيقات عملية)',
+                channel: 'كود معي',
+                views: '85 ألف مشاهدة',
+                time: 'منذ أسبوعين',
+                duration: '42:15',
+                category: 'برمجة',
+                trending: false,
+                likes: 5400,
+                thumbnail: 'https://placehold.co/640x360/172554/60a5fa?text=Modern+JavaScript',
+                avatar: 'https://placehold.co/100x100/2563eb/ffffff?text=JS',
+                description: 'شرح مبسط ومباشر لأهم مفاهيم JavaScript الحديثة مع أمثلة تطبيقية يمكنك تجربتها فوراً.'
+            },
+            {
+                id: 'v6',
+                youtubeId: 'ysz5S6PUM-U',
+                title: 'كيف تختار الألوان المثالية لموقعك أو تطبيقك؟',
+                channel: 'أكاديمية التصميم',
+                views: '54 ألف مشاهدة',
+                time: 'منذ 3 أيام',
+                duration: '09:50',
+                category: 'تصميم',
+                trending: false,
+                likes: 3200,
+                thumbnail: 'https://placehold.co/640x360/4c0519/fb7185?text=Color+Theory+Basics',
+                avatar: 'https://placehold.co/100x100/e11d48/ffffff?text=C',
+                description: 'قاعدة 60-30-10 وكيفية توظيف الوضع الليلي (Dark Mode) بطريقة احترافية ومريحة للعين.'
+            }
+        ];
+
+        const categories = ['الكل', 'برمجة', 'تصميم', 'ذكاء اصطناعي', 'ألعاب'];
+
+        // الحالة (State)
+        let currentCategory = 'الكل';
+        let currentFilter = 'all'; // all, trending, saved, history, profile
+        let currentSearch = '';
+        let currentVideo = null;
+        let isTheaterMode = false;
+        let followersCount = parseInt(localStorage.getItem('yt_next_followers') || '12500', 10);
+        let creatorName = localStorage.getItem('yt_next_creator_name') || 'أنت (نجم المنصة)';
+        let sessionLocalUrls = {};
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordedVideoBlob = null;
+        let cameraStream = null;
+        let customVideos = JSON.parse(localStorage.getItem('yt_next_custom') || '[]');
+        let allVideos = [...customVideos, ...videosData];
+        let savedVideos = JSON.parse(localStorage.getItem('yt_next_saved') || '[]');
+        let likedVideos = JSON.parse(localStorage.getItem('yt_next_liked') || '[]');
+        let watchHistory = JSON.parse(localStorage.getItem('yt_next_history') || '[]');
+        let videoNotes = JSON.parse(localStorage.getItem('yt_next_notes') || '{}');
+        let videoComments = JSON.parse(localStorage.getItem('yt_next_comments') || '{}');
+        let audiencePolls = JSON.parse(localStorage.getItem('abdullah_tube_polls') || '{}');
+        let audiencePollVotes = JSON.parse(localStorage.getItem('abdullah_tube_poll_votes') || '{}');
+        const categoriesBar = document.getElementById('categoriesBar');
+        const videoGrid = document.getElementById('videoGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCount = document.getElementById('resultsCount');
+        const sectionHeading = document.getElementById('sectionHeading');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const savedBadge = document.getElementById('savedBadge');
+
+        // تهيئة التطبيق
+        function init() {
+            renderCategories();
+            updateSavedBadge();
+            renderVideos();
+
+            // إرسال التعليق عند الضغط على Enter
+            const commentInputEl = document.getElementById('commentInput');
+            if (commentInputEl) {
+                commentInputEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') addComment();
+                });
+            }
+
+            // أحداث البحث
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.trim().toLowerCase();
+                clearSearchBtn.classList.toggle('hidden', !currentSearch);
+                renderVideos();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearch = '';
+                clearSearchBtn.classList.add('hidden');
+                renderVideos();
+            });
+
+            // زر الوضع الليلي/النهاري
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                const icon = document.getElementById('themeIcon');
+                if (html.classList.contains('dark')) {
+                    icon.className = 'fa-solid fa-sun text-lg text-amber-400';
+                } else {
+                    icon.className = 'fa-solid fa-moon text-lg text-gray-700';
+                }
+            });
+
+            // زر القائمة الجانبية للجوال
+            document.getElementById('menuBtn').addEventListener('click', () => {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.toggle('hidden');
+                sidebar.classList.toggle('fixed');
+                sidebar.classList.toggle('z-40');
+                sidebar.classList.toggle('right-0');
+                sidebar.classList.toggle('shadow-2xl');
+            });
+
+            // زر المحفوظات في الشريط العلوي
+            document.getElementById('savedTabBtn').addEventListener('click', () => {
+                filterBySidebar('saved');
+            });
+        }
+
+        // رسم أزرار التصنيفات
+        function renderCategories() {
+            categoriesBar.innerHTML = categories.map(cat => `
+                <button onclick="selectCategory('${cat}')"
+                    class="px-4 py-1.5 rounded-xl text-sm font-semibold whitespace-nowrap transition
+                    ${currentCategory === cat 
+                        ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900 shadow-sm' 
+                        : 'bg-gray-200/70 text-gray-700 dark:bg-white/10 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-white/20'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            currentFilter = 'all';
+            renderCategories();
+            renderVideos();
+        }
+
+        function filterBySidebar(filter) {
+            currentFilter = filter;
+            const profileSec = document.getElementById('creatorProfileSection');
+            profileSec.classList.toggle('hidden', filter !== 'profile');
+            if (filter === 'profile') updateCreatorStats();
+
+            if (filter === 'all') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'مقترحات لك';
+            } else if (filter === 'profile') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'فيديوهاتك الحصرية في التطبيق';
+            } else if (filter === 'trending') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'الأكثر رواجاً الآن 🔥';
+            } else if (filter === 'saved') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'قائمة المشاهدة لاحقاً';
+            } else if (filter === 'history') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'سجل المشاهدة';
+            }
+            renderCategories();
+            renderVideos();
+            closePlayer();
+        }
+
+        function updateCreatorStats() {
+            const myVids = customVideos;
+            const totalLikes = myVids.reduce((sum, v) => sum + (v.likes || 0), 0);
+            const totalViews = myVids.length * 1450 + totalLikes * 12;
+            const nameEl = document.getElementById('profileName');
+            if (nameEl) nameEl.textContent = creatorName;
+            document.getElementById('statFollowers').textContent = (followersCount + myVids.length * 120).toLocaleString('ar-EG');
+            document.getElementById('statViews').textContent = totalViews.toLocaleString('ar-EG');
+            document.getElementById('statLikes').textContent = totalLikes.toLocaleString('ar-EG');
+        }
+
+        function editCreatorName() {
+            const input = prompt('اكتب اسمك الجديد كصانع محتوى مشهور:', creatorName);
+            if (input && input.trim()) {
+                creatorName = input.trim();
+                localStorage.setItem('yt_next_creator_name', creatorName);
+                updateCreatorStats();
+                showToast('تم تحديث اسمك بنجاح! ✨');
+            }
+        }
+
+        async function startCameraRecording() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                const preview = document.getElementById('cameraPreview');
+                preview.srcObject = cameraStream;
+                preview.classList.remove('hidden');
+                recordedChunks = [];
+                recordedVideoBlob = null;
+
+                mediaRecorder = new MediaRecorder(cameraStream);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    recordedVideoBlob = new Blob(recordedChunks, { type: 'video/webm' });
+                    showToast('تم تسجيل الفيديو! اكتب العنوان واضغط إضافة للمكتبة');
+                };
+                mediaRecorder.start();
+
+                document.getElementById('startCamBtn').classList.add('hidden');
+                document.getElementById('stopCamBtn').classList.remove('hidden');
+                document.getElementById('recIndicator').classList.remove('hidden');
+            } catch (err) {
+                showToast('تعذر الوصول للكاميرا. تأكد من السماح بالصلاحية.');
+            }
+        }
+
+        function stopCameraRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+            document.getElementById('startCamBtn').classList.remove('hidden');
+            document.getElementById('stopCamBtn').classList.add('hidden');
+            document.getElementById('recIndicator').classList.add('hidden');
+        }
+
+        function resetView() {
+            currentCategory = 'الكل';
+            currentFilter = 'all';
+            currentSearch = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            document.getElementById('creatorProfileSection').classList.add('hidden');
+            sectionHeading.textContent = 'مقترحات لك';
+            renderCategories();
+            renderVideos();
+            closePlayer();
+        }
+
+        // عرض الفيديوهات بعد التصفية
+        function renderVideos() {
+            const sourceList = currentFilter === 'history'
+                ? watchHistory.map(id => allVideos.find(v => v.id === id)).filter(Boolean)
+                : (currentFilter === 'profile' ? customVideos : allVideos);
+
+            const filtered = sourceList.filter(v => {
+                const matchCat = currentCategory === 'الكل' || v.category === currentCategory;
+                const matchSearch = !currentSearch || 
+                    v.title.toLowerCase().includes(currentSearch) || 
+                    v.channel.toLowerCase().includes(currentSearch) ||
+                    v.category.toLowerCase().includes(currentSearch);
+                const matchFilter = 
+                    currentFilter === 'all' || 
+                    currentFilter === 'history' ||
+                    currentFilter === 'profile' ||
+                    (currentFilter === 'trending' && v.trending) ||
+                    (currentFilter === 'saved' && savedVideos.includes(v.id));
+                return matchCat && matchSearch && matchFilter;
+            });
+
+            resultsCount.textContent = `${filtered.length} فيديو`;
+
+            if (filtered.length === 0) {
+                videoGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            videoGrid.innerHTML = filtered.map(v => {
+                const isSaved = savedVideos.includes(v.id);
+                return `
+                    <article onclick="openPlayer('${v.id}')" class="group cursor-pointer flex flex-col gap-3">
+                        <div class="relative aspect-video rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-sm group-hover:shadow-xl transition duration-300">
+                            <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute bottom-2 left-2 bg-black/80 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${v.duration}</span>
+                            <button onclick="event.stopPropagation(); toggleSave('${v.id}')" title="حفظ للمشاهدة لاحقاً"
+                                class="absolute top-2 left-2 w-8 h-8 rounded-full bg-black/60 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition ${isSaved ? '!opacity-100 !bg-red-500' : ''}">
+                                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="flex gap-3 items-start px-0.5">
+                            <img src="${v.avatar}" alt="${v.channel}" class="w-9 h-9 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-gray-800">
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-sm leading-snug line-clamp-2 group-hover:text-red-500 transition">${v.title}</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${v.channel}</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">${v.views} • ${v.time}</p>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // فتح مشغل الفيديو
+        function openPlayer(videoId) {
+            const video = allVideos.find(v => v.id === videoId);
+            if (!video) return;
+
+            currentVideo = video;
+            // تحديث سجل المشاهدة
+            watchHistory = [videoId, ...watchHistory.filter(id => id !== videoId)].slice(0, 20);
+            localStorage.setItem('yt_next_history', JSON.stringify(watchHistory));
+
+            const iframeEl = document.getElementById('videoFrame');
+            const localEl = document.getElementById('localVideoPlayer');
+            if (video.isLocal && sessionLocalUrls[video.id]) {
+                iframeEl.classList.add('hidden');
+                iframeEl.src = '';
+                localEl.classList.remove('hidden');
+                localEl.src = sessionLocalUrls[video.id];
+            } else {
+                localEl.classList.add('hidden');
+                localEl.pause();
+                localEl.src = '';
+                iframeEl.classList.remove('hidden');
+                iframeEl.src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
+            }
+
+            document.getElementById('playerTitle').textContent = video.title;
+            document.getElementById('playerChannel').textContent = video.channel;
+            document.getElementById('playerChannelImg').src = video.avatar;
+            document.getElementById('playerMeta').textContent = `${video.views} • ${video.time}`;
+            document.getElementById('playerDesc').textContent = video.description;
+            document.getElementById('videoNotes').value = videoNotes[video.id] || '';
+            document.getElementById('notesSavedStatus').classList.add('hidden');
+
+            updatePlayerButtons();
+            renderComments();
+            renderAudiencePoll();
+            renderUpNext();
+            document.getElementById('deleteCustomBtn').classList.toggle('hidden', !video.id.startsWith('custom_'));
+            document.getElementById('playerSection').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        // ميزة قرار الجمهور: تصويت محلي تجريبي لكل فيديو
+        function escapePollText(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function createAudiencePoll() {
+            if (!currentVideo) return;
+            const question = document.getElementById('pollQuestion').value.trim();
+            const options = document.getElementById('pollOptions').value.split(/[،,\n]/).map(x => x.trim()).filter(Boolean);
+            if (question.length < 5 || options.length < 2 || options.length > 4) {
+                showToast('اكتب سؤالاً واضحاً وخيارين إلى أربعة خيارات');
+                return;
+            }
+            audiencePolls[currentVideo.id] = { question, options, votes: options.map(() => 0) };
+            delete audiencePollVotes[currentVideo.id];
+            localStorage.setItem('abdullah_tube_polls', JSON.stringify(audiencePolls));
+            localStorage.setItem('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
+            document.getElementById('pollQuestion').value = '';
+            document.getElementById('pollOptions').value = '';
+            renderAudiencePoll();
+            showToast('تم نشر سؤال قرار الجمهور!');
+        }
+
+        function voteAudiencePoll(index) {
+            if (!currentVideo) return;
+            const poll = audiencePolls[currentVideo.id];
+            if (!poll || audiencePollVotes[currentVideo.id] !== undefined) {
+                showToast('لقد صوّت هذا المتصفح بالفعل');
+                return;
+            }
+            if (index < 0 || index >= poll.options.length) return;
+            poll.votes[index] = (poll.votes[index] || 0) + 1;
+            audiencePollVotes[currentVideo.id] = index;
+            localStorage.setItem('abdullah_tube_polls', JSON.stringify(audiencePolls));
+            localStorage.setItem('abdullah_tube_poll_votes', JSON.stringify(audiencePollVotes));
+            renderAudiencePoll();
+            showToast('تم تسجيل صوتك!');
+        }
+
+        function renderAudiencePoll() {
+            if (!currentVideo) return;
+            const poll = audiencePolls[currentVideo.id];
+            const display = document.getElementById('pollDisplay');
+            const creator = document.getElementById('pollCreator');
+            if (!poll) {
+                display.innerHTML = '<p class="text-xs text-gray-500 dark:text-gray-400">لا يوجد سؤال لهذا الفيديو بعد. كن أول من يطرح قراراً على الجمهور!</p>';
+                creator.classList.remove('hidden');
+                return;
+            }
+            creator.classList.add('hidden');
+            const total = poll.votes.reduce((a,b) => a + b, 0);
+            const voted = audiencePollVotes[currentVideo.id] !== undefined;
+            display.innerHTML = `<p class="font-bold text-sm mb-3">${escapePollText(poll.question)}</p>` + poll.options.map((option, i) => {
+                const count = poll.votes[i] || 0;
+                const percent = total ? Math.round(count / total * 100) : 0;
+                return voted
+                    ? `<div class="mb-2"><div class="flex justify-between text-xs mb-1"><span>${escapePollText(option)}</span><strong>${percent}% · ${count.toLocaleString('ar')}</strong></div><div class="h-2 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-l from-violet-500 to-fuchsia-500" style="width:${percent}%"></div></div></div>`
+                    : `<button onclick="voteAudiencePoll(${i})" class="w-full text-right mb-2 px-3 py-2.5 rounded-xl border border-violet-500/30 bg-white/70 dark:bg-black/20 hover:bg-violet-500/10 text-xs font-semibold transition">${escapePollText(option)} <i class="fa-regular fa-circle ml-1 text-violet-400"></i></button>`;
+            }).join('') + `<p class="text-[10px] text-gray-500 mt-2">${total.toLocaleString('ar')} صوت · ${voted ? 'شكراً لمشاركتك' : 'اختر إجابتك'}</p>`;
+        }
+
+        function renderUpNext() {
+            if (!currentVideo) return;
+            const listEl = document.getElementById('upNextList');
+            const others = allVideos.filter(v => v.id !== currentVideo.id);
+            listEl.innerHTML = others.map(v => `
+                <div onclick="openPlayer('${v.id}')" class="flex gap-2.5 items-center cursor-pointer group p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition">
+                    <div class="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-gray-200 dark:bg-gray-800">
+                        <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition">
+                        <span class="absolute bottom-1 left-1 bg-black/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${v.duration}</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h4 class="font-bold text-xs leading-snug line-clamp-2 group-hover:text-red-500 transition">${v.title}</h4>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">${v.channel}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function playNextVideo() {
+            if (!currentVideo || allVideos.length < 2) return;
+            const idx = allVideos.findIndex(v => v.id === currentVideo.id);
+            const nextIdx = (idx + 1) % allVideos.length;
+            openPlayer(allVideos[nextIdx].id);
+        }
+
+        function playPrevVideo() {
+            if (!currentVideo || allVideos.length < 2) return;
+            const idx = allVideos.findIndex(v => v.id === currentVideo.id);
+            const prevIdx = (idx - 1 + allVideos.length) % allVideos.length;
+            openPlayer(allVideos[prevIdx].id);
+        }
+
+        function playRandomVideo() {
+            if (allVideos.length < 2) return;
+            const others = allVideos.filter(v => !currentVideo || v.id !== currentVideo.id);
+            const randomVid = others[Math.floor(Math.random() * others.length)];
+            openPlayer(randomVid.id);
+        }
+
+        function deleteCurrentVideo() {
+            if (!currentVideo || !currentVideo.id.startsWith('custom_')) return;
+            const idToDelete = currentVideo.id;
+            customVideos = customVideos.filter(v => v.id !== idToDelete);
+            localStorage.setItem('yt_next_custom', JSON.stringify(customVideos));
+            allVideos = [...customVideos, ...videosData];
+            closePlayer();
+            renderVideos();
+            showToast('تم حذف الفيديو من مكتبتك');
+        }
+
+        function closePlayer() {
+            document.getElementById('videoFrame').src = '';
+            const localEl = document.getElementById('localVideoPlayer');
+            if (localEl) {
+                localEl.pause();
+                localEl.src = '';
+            }
+            document.getElementById('playerSection').classList.add('hidden');
+            currentVideo = null;
+        }
+
+        function toggleTheaterMode() {
+            isTheaterMode = !isTheaterMode;
+            const mainCol = document.getElementById('playerMainCol');
+            const notesCol = document.getElementById('notesCol');
+            if (isTheaterMode) {
+                mainCol.className = 'lg:col-span-3 flex flex-col gap-4';
+                notesCol.className = 'lg:col-span-3 flex flex-col gap-4';
+            } else {
+                mainCol.className = 'lg:col-span-2 flex flex-col gap-4';
+                notesCol.className = 'flex flex-col gap-4';
+            }
+        }
+
+        function toggleSave(videoId) {
+            if (savedVideos.includes(videoId)) {
+                savedVideos = savedVideos.filter(id => id !== videoId);
+                showToast('تمت الإزالة من قائمة المشاهدة');
+            } else {
+                savedVideos.push(videoId);
+                showToast('تم الحفظ في قائمة المشاهدة');
+            }
+            localStorage.setItem('yt_next_saved', JSON.stringify(savedVideos));
+            updateSavedBadge();
+            renderVideos();
+            if (currentVideo && currentVideo.id === videoId) {
+                updatePlayerButtons();
+            }
+        }
+
+        function toggleSaveCurrent() {
+            if (!currentVideo) return;
+            toggleSave(currentVideo.id);
+        }
+
+        function toggleLike() {
+            if (!currentVideo) return;
+            const id = currentVideo.id;
+            if (likedVideos.includes(id)) {
+                likedVideos = likedVideos.filter(i => i !== id);
+            } else {
+                likedVideos.push(id);
+            }
+            localStorage.setItem('yt_next_liked', JSON.stringify(likedVideos));
+            updatePlayerButtons();
+        }
+
+        function updatePlayerButtons() {
+            if (!currentVideo) return;
+            const isLiked = likedVideos.includes(currentVideo.id);
+            const likeBtn = document.getElementById('likeBtn');
+            const likeCount = document.getElementById('likeCount');
+            likeCount.textContent = (currentVideo.likes + (isLiked ? 1 : 0)).toLocaleString('ar-EG');
+            likeBtn.innerHTML = `<i class="${isLiked ? 'fa-solid text-red-500' : 'fa-regular'} fa-thumbs-up"></i> <span id="likeCount">${likeCount.textContent}</span>`;
+
+            const isSaved = savedVideos.includes(currentVideo.id);
+            const saveBtn = document.getElementById('savePlayerBtn');
+            saveBtn.innerHTML = `<i class="${isSaved ? 'fa-solid text-red-500' : 'fa-regular'} fa-bookmark"></i> <span>${isSaved ? 'محفوظ' : 'حفظ'}</span>`;
+        }
+
+        function saveNote() {
+            if (!currentVideo) return;
+            videoNotes[currentVideo.id] = document.getElementById('videoNotes').value;
+            localStorage.setItem('yt_next_notes', JSON.stringify(videoNotes));
+            document.getElementById('notesSavedStatus').classList.remove('hidden');
+            showToast('تم حفظ الملاحظة محلياً');
+        }
+
+        function copyVideoLink() {
+            if (!currentVideo) return;
+            const url = `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`;
+            const input = document.createElement('input');
