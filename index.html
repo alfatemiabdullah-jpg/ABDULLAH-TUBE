@@ -77,6 +77,12 @@
         .short-viewer-frame {width:min(100%,360px);height:min(78vh,640px);aspect-ratio:9/16;background:#000;border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;overflow:hidden}
         .short-viewer-frame iframe,.short-viewer-frame video {width:100%;height:100%;object-fit:contain;border:0}
         button,a,select {-webkit-tap-highlight-color:transparent}
+        .command-tile {position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));transition:transform .2s ease,border-color .2s ease,background .2s ease}
+        .command-tile:hover {transform:translateY(-3px);border-color:rgba(248,113,113,.38);background:linear-gradient(145deg,rgba(239,68,68,.13),rgba(255,255,255,.025))}
+        .command-tile:focus-visible {outline:2px solid #fb7185;outline-offset:3px}
+        .activity-stat {background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.07)}
+        .resume-card {border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);transition:border-color .2s ease,transform .2s ease}
+        .resume-card:hover {border-color:rgba(248,113,113,.38);transform:translateY(-2px)}
         :focus-visible {outline:2px solid #fb7185;outline-offset:3px}
         @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     </style>
@@ -201,6 +207,30 @@
                     <div class="flex flex-wrap gap-5 mt-8 text-[11px] text-gray-400"><span><i class="fa-solid fa-shield-halved text-red-300 ml-1"></i> تجربة آمنة</span><span><i class="fa-solid fa-mobile-screen-button text-red-300 ml-1"></i> متجاوب مع الهاتف</span><span><i class="fa-solid fa-wand-magic-sparkles text-red-300 ml-1"></i> يتطور باستمرار</span></div>
                 </div>
                 <div class="hidden lg:flex absolute left-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-red-300/10 items-center justify-center"><div class="w-48 h-48 rounded-full border border-red-300/15 flex items-center justify-center shadow-[0_0_90px_rgba(239,68,68,.16)]"><div class="w-28 h-28 rounded-[2rem] rotate-12 bg-gradient-to-br from-red-500 to-rose-950 flex items-center justify-center shadow-2xl shadow-red-950/60"><i class="fa-solid fa-play text-4xl text-white -rotate-12"></i></div></div></div>
+            </section>
+
+            <!-- مركز التحكم السينمائي: إحصاءات محلية واختصارات فعلية -->
+            <section id="homeCommandDeck" class="mb-8">
+                <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                    <div><p class="text-[10px] font-extrabold tracking-[.2em] text-red-400">YOUR CINEMATIC HUB</p><h2 class="text-xl md:text-2xl font-extrabold mt-1">مركز التحكم</h2><p class="text-[11px] text-gray-500 mt-1">ملخص مكتبتك على هذا المتصفح فقط.</p></div>
+                    <span class="text-[10px] text-gray-500 border border-white/10 rounded-full px-3 py-1.5"><i class="fa-solid fa-database ml-1 text-red-400"></i> بيانات محلية</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="activity-stat rounded-2xl p-3"><p class="text-[10px] text-gray-500">مقاطع المكتبة</p><strong id="homeMetricVideos" class="text-2xl font-extrabold tabular-nums">0</strong></div>
+                    <div class="activity-stat rounded-2xl p-3"><p class="text-[10px] text-gray-500">مقاطع Shorts</p><strong id="homeMetricShorts" class="text-2xl font-extrabold tabular-nums text-red-400">0</strong></div>
+                    <div class="activity-stat rounded-2xl p-3"><p class="text-[10px] text-gray-500">المحفوظات</p><strong id="homeMetricSaved" class="text-2xl font-extrabold tabular-nums">0</strong></div>
+                    <div class="activity-stat rounded-2xl p-3"><p class="text-[10px] text-gray-500">سجل المشاهدة</p><strong id="homeMetricHistory" class="text-2xl font-extrabold tabular-nums">0</strong></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button onclick="filterBySidebar('shorts')" class="command-tile rounded-2xl p-4 text-right"><span class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center mb-3"><i class="fa-solid fa-bolt text-lg"></i></span><strong class="block text-sm">افتح Shorts</strong><span class="text-[10px] text-gray-500">المقاطع العمودية</span></button>
+                    <button onclick="filterBySidebar('history')" class="command-tile rounded-2xl p-4 text-right"><span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i class="fa-solid fa-clock-rotate-left text-lg"></i></span><strong class="block text-sm">تابع المشاهدة</strong><span class="text-[10px] text-gray-500">آخر ما فتحته</span></button>
+                    <button onclick="filterBySidebar('saved')" class="command-tile rounded-2xl p-4 text-right"><span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-bookmark text-lg"></i></span><strong class="block text-sm">قائمتي</strong><span class="text-[10px] text-gray-500">الفيديوهات المحفوظة</span></button>
+                    <button onclick="playRandomVideo()" class="command-tile rounded-2xl p-4 text-right"><span class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center mb-3"><i class="fa-solid fa-shuffle text-lg"></i></span><strong class="block text-sm">اكتشف عشوائياً</strong><span class="text-[10px] text-gray-500">شغّل فيديو من المكتبة</span></button>
+                </div>
+                <div id="homeResumeWrap" class="hidden mt-5">
+                    <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-extrabold text-sm"><i class="fa-solid fa-play text-red-400 ml-1"></i> شاهدته مؤخراً</h3><button onclick="filterBySidebar('history')" class="text-[11px] text-red-400 hover:text-red-300">عرض السجل كاملاً</button></div>
+                    <div id="homeResumeGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+                </div>
             </section>
             <section id="shortsSection" class="hidden mb-8">
                 <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
@@ -676,6 +706,7 @@
             renderCategories();
             updateSavedBadge();
             renderVideos();
+            renderHomeActivity();
 
             // استعادة المظهر والترتيب المفضلين.
             applyTheme(safeLoadText('abdullah_tube_theme', 'dark'), false);
@@ -759,11 +790,38 @@
                 filterBySidebar('saved');
             });
             document.addEventListener('keydown', (event) => {
-                if (!currentShortVideo) return;
-                if (event.key === 'Escape') closeShortViewer();
-                if (event.key === 'ArrowDown') moveShort(1);
-                if (event.key === 'ArrowUp') moveShort(-1);
+                const active = document.activeElement;
+                const typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable);
+                if ((event.key === '/' || (event.ctrlKey && event.key.toLowerCase() === 'k')) && !typing) {
+                    event.preventDefault(); searchInput.focus(); searchInput.select(); return;
+                }
+                if (event.key === 'Escape') {
+                    if (currentShortVideo) closeShortViewer();
+                    else if (!document.getElementById('addVideoModal').classList.contains('hidden')) closeAddModal();
+                    else if (currentVideo) closePlayer();
+                }
+                if (currentShortVideo && event.key === 'ArrowDown') moveShort(1);
+                if (currentShortVideo && event.key === 'ArrowUp') moveShort(-1);
             });
+        }
+
+        function renderHomeActivity() {
+            const metricVideos = document.getElementById('homeMetricVideos');
+            if (!metricVideos) return;
+            const shortsCount = allVideos.filter(video => video.format === 'short').length;
+            metricVideos.textContent = allVideos.length.toLocaleString('ar');
+            document.getElementById('homeMetricShorts').textContent = shortsCount.toLocaleString('ar');
+            document.getElementById('homeMetricSaved').textContent = savedVideos.length.toLocaleString('ar');
+            document.getElementById('homeMetricHistory').textContent = watchHistory.length.toLocaleString('ar');
+            const recent = watchHistory.map(id => allVideos.find(video => video.id === id)).filter(Boolean).slice(0, 4);
+            const wrap = document.getElementById('homeResumeWrap');
+            const grid = document.getElementById('homeResumeGrid');
+            wrap.classList.toggle('hidden', recent.length === 0);
+            grid.innerHTML = recent.map(video => `
+                <button onclick="openPlayer('${escapeHTML(video.id)}')" class="resume-card rounded-xl overflow-hidden text-right flex gap-3 p-2 min-w-0">
+                    <img src="${escapeHTML(video.thumbnail)}" alt="" loading="lazy" class="w-24 aspect-video object-cover rounded-lg bg-black shrink-0">
+                    <span class="min-w-0 self-center"><strong class="block text-xs leading-relaxed line-clamp-2">${escapeHTML(video.title)}</strong><small class="block text-[10px] text-gray-500 mt-1 truncate">${escapeHTML(video.channel)}</small></span>
+                </button>`).join('');
         }
 
         function applyTheme(mode, persist = true) {
@@ -803,6 +861,7 @@
             currentCategory = cat;
             currentFilter = 'all';
             document.getElementById('heroBanner').classList.remove('hidden');
+            document.getElementById('homeCommandDeck').classList.remove('hidden');
             document.getElementById('shortsSection').classList.add('hidden');
             document.getElementById('videoLibrarySection').classList.remove('hidden');
             categoriesBar.classList.remove('hidden');
@@ -817,6 +876,7 @@
             const shortsSection = document.getElementById('shortsSection');
             const videoLibrarySection = document.getElementById('videoLibrarySection');
             const heroBanner = document.getElementById('heroBanner');
+            document.getElementById('homeCommandDeck').classList.toggle('hidden', filter !== 'all');
             profileSec.classList.toggle('hidden', filter !== 'profile');
             shortsSection.classList.toggle('hidden', filter !== 'shorts');
             videoLibrarySection.classList.toggle('hidden', filter === 'shorts');
@@ -923,6 +983,7 @@
             clearSearchBtn.classList.add('hidden');
             document.getElementById('creatorProfileSection').classList.add('hidden');
             document.getElementById('heroBanner').classList.remove('hidden');
+            document.getElementById('homeCommandDeck').classList.remove('hidden');
             document.getElementById('shortsSection').classList.add('hidden');
             document.getElementById('videoLibrarySection').classList.remove('hidden');
             categoriesBar.classList.remove('hidden');
@@ -1154,6 +1215,7 @@
             // تحديث سجل المشاهدة
             watchHistory = [videoId, ...watchHistory.filter(id => id !== videoId)].slice(0, 20);
             safeSave('yt_next_history', JSON.stringify(watchHistory));
+            renderHomeActivity();
 
             const iframeEl = document.getElementById('videoFrame');
             const localEl = document.getElementById('localVideoPlayer');
@@ -1334,6 +1396,7 @@
             safeSave('yt_next_saved', JSON.stringify(savedVideos));
             updateSavedBadge();
             updateCreatorStats();
+            renderHomeActivity();
             renderVideos();
             if (currentVideo && currentVideo.id === videoId) {
                 updatePlayerButtons();
@@ -1523,6 +1586,7 @@
                 safeSave('yt_next_custom', JSON.stringify(customVideos.filter(v => !v.isLocal)));
             }
             allVideos = [...customVideos, ...videosData];
+            renderHomeActivity();
 
             recordedVideoBlob = null;
             if (fileInput) fileInput.value = '';
