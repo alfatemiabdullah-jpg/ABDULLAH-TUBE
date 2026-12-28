@@ -57,6 +57,26 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        html.dark body {
+            background-color:#08080b!important;
+            background-image:radial-gradient(circle at 12% 0%,rgba(225,29,72,.13),transparent 28rem),radial-gradient(circle at 92% 12%,rgba(127,29,29,.12),transparent 25rem);
+        }
+        html.dark header {background:rgba(8,8,11,.88)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 12px 36px rgba(0,0,0,.24)}
+        html.dark aside {background:rgba(10,10,13,.96)!important;border-color:rgba(255,255,255,.07)!important}
+        .cinematic-hero {position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(248,113,113,.24);background:radial-gradient(circle at 12% 18%,rgba(239,68,68,.30),transparent 25rem),radial-gradient(circle at 85% 90%,rgba(127,29,29,.38),transparent 28rem),linear-gradient(125deg,#10090c 0%,#111116 48%,#190b10 100%);box-shadow:0 24px 80px rgba(0,0,0,.24)}
+        .cinematic-hero::after {content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(110deg,black,transparent 78%)}
+        .cinematic-orb {position:absolute;width:22rem;height:22rem;left:-7rem;top:-10rem;border-radius:50%;background:rgba(239,68,68,.16);filter:blur(68px);pointer-events:none}
+        .cinematic-video-card {border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+        .cinematic-video-card:hover {transform:translateY(-4px);border-color:rgba(248,113,113,.35);background:rgba(255,255,255,.045)}
+        .shorts-card {position:relative;overflow:hidden;min-height:280px;aspect-ratio:9/16;border:1px solid rgba(255,255,255,.1);border-radius:1.25rem;background:#17171b;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+        .shorts-card img {width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+        .shorts-card:hover img {transform:scale(1.06)}
+        .shorts-card::after {content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88));pointer-events:none}
+        .short-viewer-frame {width:min(100%,360px);height:min(78vh,640px);aspect-ratio:9/16;background:#000;border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;overflow:hidden}
+        .short-viewer-frame iframe,.short-viewer-frame video {width:100%;height:100%;object-fit:contain;border:0}
+        button,a,select {-webkit-tap-highlight-color:transparent}
+        :focus-visible {outline:2px solid #fb7185;outline-offset:3px}
+        @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 dark:bg-[#0f0f0f] dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
@@ -131,6 +151,9 @@
             <button onclick="filterBySidebar('liked')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
                 <i class="fa-solid fa-heart w-5 text-center text-rose-500"></i> الفيديوهات المعجب بها
             </button>
+            <button onclick="filterBySidebar('shorts')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-red-500/10 font-medium text-sm transition">
+                <i class="fa-solid fa-bolt w-5 text-center text-red-500"></i> ABDULLAH SHORTS
+            </button>
             <button onclick="filterBySidebar('history')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> سجل المشاهدة
             </button>
@@ -163,7 +186,34 @@
 
         <!-- منطقة العرض الرئيسية -->
         <main class="flex-1 min-w-0 p-4 md:p-6">
-            
+            <section id="heroBanner" class="cinematic-hero rounded-[2rem] p-6 md:p-10 mb-7">
+                <div class="cinematic-orb"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/10 px-3 py-1.5 text-[10px] font-extrabold tracking-[.18em] text-red-200 mb-5"><span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span> FUTURE VIDEO PLATFORM</div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">شاهد أكثر.<br><span class="text-transparent bg-clip-text bg-gradient-to-l from-red-300 via-rose-500 to-red-600">اكتشف بلا حدود.</span></h1>
+                    <p class="text-sm md:text-base text-gray-300 leading-relaxed max-w-2xl mt-4">مرحباً بك في ABDULLAH TUBE — تجربة فيديو عربية بهوية سينمائية، ومكتبة تفاعلية، ومساحة للمقاطع القصيرة.</p>
+                    <div class="flex flex-wrap gap-3 mt-7">
+                        <button onclick="resetView()" class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm shadow-lg shadow-red-950/50 transition"><i class="fa-solid fa-compass ml-2"></i> استكشف الفيديوهات</button>
+                        <button onclick="filterBySidebar('shorts')" class="px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-sm transition"><i class="fa-solid fa-bolt ml-2 text-red-300"></i> افتح Shorts</button>
+                    </div>
+                    <div class="flex flex-wrap gap-5 mt-8 text-[11px] text-gray-400"><span><i class="fa-solid fa-shield-halved text-red-300 ml-1"></i> تجربة آمنة</span><span><i class="fa-solid fa-mobile-screen-button text-red-300 ml-1"></i> متجاوب مع الهاتف</span><span><i class="fa-solid fa-wand-magic-sparkles text-red-300 ml-1"></i> يتطور باستمرار</span></div>
+                </div>
+                <div class="hidden lg:flex absolute left-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-red-300/10 items-center justify-center"><div class="w-48 h-48 rounded-full border border-red-300/15 flex items-center justify-center shadow-[0_0_90px_rgba(239,68,68,.16)]"><div class="w-28 h-28 rounded-[2rem] rotate-12 bg-gradient-to-br from-red-500 to-rose-950 flex items-center justify-center shadow-2xl shadow-red-950/60"><i class="fa-solid fa-play text-4xl text-white -rotate-12"></i></div></div></div>
+            </section>
+            <section id="shortsSection" class="hidden mb-8">
+                <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+                    <div><p class="text-[10px] font-extrabold tracking-[.2em] text-red-400">QUICK. VERTICAL. YOURS.</p><h2 class="text-2xl md:text-3xl font-extrabold mt-1">ABDULLAH <span class="text-red-500">SHORTS</span></h2><p class="text-xs text-gray-500 dark:text-gray-400 mt-1">مقاطع قصيرة تضيفها أنت إلى مكتبتك.</p></div>
+                    <button onclick="openAddModal('short')" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition"><i class="fa-solid fa-plus ml-1"></i> أضف Short</button>
+                </div>
+                <div id="shortsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"></div>
+                <div id="shortsEmpty" class="hidden rounded-3xl border border-dashed border-white/15 bg-white/[.025] p-8 md:p-12 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="font-extrabold text-lg">ابدأ أول مجموعة Shorts</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 mb-5">لا توجد مقاطع قصيرة في مكتبتك بعد. أضف رابط فيديو أو ملفاً وحدد نوعه Shorts.</p>
+                    <button onclick="openAddModal('short')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold">إضافة أول مقطع</button>
+                </div>
+            </section>
+
             <!-- شريط التصنيفات السريع -->
             <div id="categoriesBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-2">
                 <!-- يتم توليد الأزرار بواسطة JavaScript -->
@@ -321,21 +371,25 @@
             </section>
 
             <!-- شبكة الفيديوهات -->
-            <section>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h2 id="sectionHeading" class="text-lg font-bold">مقترحات لك</h2>
-                        <span id="resultsCount" class="text-xs text-gray-500 dark:text-gray-400"></span>
-                    </div>
-                    <label class="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-                        <i class="fa-solid fa-arrow-down-wide-short"></i>
-                        ترتيب الفيديوهات
+            <section id="videoLibrarySection">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-3 mb-4">
+                    <div><h2 id="sectionHeading" class="text-lg font-bold">مقترحات لك</h2><span id="resultsCount" class="text-xs text-gray-500 dark:text-gray-400"></span></div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">نطاق البحث
+                            <select id="searchScopeSelect" class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1a1a1a] text-gray-800 dark:text-gray-100 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500">
+                                <option value="all">الكل</option><option value="title">العنوان</option><option value="channel">القناة</option><option value="category">التصنيف</option>
+                            </select>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                            <i class="fa-solid fa-arrow-down-wide-short"></i>
+                            ترتيب الفيديوهات
                         <select id="sortSelect" class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1a1a1a] text-gray-800 dark:text-gray-100 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500">
                             <option value="recent">الأحدث أولاً</option>
                             <option value="likes">الأكثر إعجاباً</option>
                             <option value="title">حسب العنوان</option>
-                        </select>
-                    </label>
+                            </select>
+                        </label>
+                    </div>
                 </div>
                 <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     <!-- يتم توليد بطاقات الفيديو بواسطة JavaScript -->
@@ -350,6 +404,21 @@
                 </div>
             </section>
         </main>
+    </div>
+
+    <div id="shortViewer" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-xl p-3 md:p-6 flex items-center justify-center">
+        <div class="w-full max-w-5xl flex flex-col md:flex-row items-center justify-center gap-5 md:gap-10">
+            <div class="flex items-center gap-3 md:hidden w-full max-w-[360px]"><button onclick="closeShortViewer()" class="w-10 h-10 rounded-full bg-white/10 text-white"><i class="fa-solid fa-xmark"></i></button><span class="text-white font-extrabold">ABDULLAH SHORTS</span></div>
+            <div class="short-viewer-frame shrink-0"><iframe id="shortViewerFrame" src="" title="مشغل المقطع القصير" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><video id="shortViewerLocal" class="hidden" controls playsinline></video></div>
+            <div class="w-full max-w-[360px] text-white flex flex-col gap-4">
+                <div class="hidden md:flex items-center justify-between"><span class="text-xs font-extrabold tracking-[.18em] text-red-300">ABDULLAH SHORTS</span><button onclick="closeShortViewer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition"><i class="fa-solid fa-xmark"></i></button></div>
+                <div><p id="shortViewerChannel" class="text-xs text-gray-400 mb-2"></p><h2 id="shortViewerTitle" class="text-xl font-extrabold leading-relaxed"></h2></div>
+                <div class="flex items-center gap-2"><button id="shortLikeBtn" onclick="toggleShortLike()" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-3 text-sm font-bold transition"><i class="fa-regular fa-heart ml-1"></i> إعجاب</button><button id="shortSaveBtn" onclick="toggleShortSave()" class="flex-1 rounded-xl bg-white/10 hover:bg-white/15 px-4 py-3 text-sm font-bold transition"><i class="fa-regular fa-bookmark ml-1"></i> حفظ</button></div>
+                <div class="grid grid-cols-2 gap-2"><button onclick="moveShort(-1)" class="rounded-xl border border-white/15 px-4 py-3 text-sm font-bold hover:bg-white/10 transition"><i class="fa-solid fa-arrow-up ml-1"></i> السابق</button><button onclick="moveShort(1)" class="rounded-xl bg-red-600 px-4 py-3 text-sm font-bold hover:bg-red-500 transition">التالي <i class="fa-solid fa-arrow-down mr-1"></i></button></div>
+                <button onclick="openCurrentShortInPlayer()" class="text-xs text-gray-400 hover:text-white transition text-right"><i class="fa-solid fa-up-right-from-square ml-1"></i> فتح صفحة الفيديو الكاملة</button>
+                <p class="text-[10px] text-gray-500 leading-relaxed">استخدم الأسهم للأعلى والأسفل للتنقل، أو أزرار السابق والتالي. التفاعلات هنا تُحفظ محلياً على هذا المتصفح.</p>
+            </div>
+        </div>
     </div>
 
     <!-- رسالة إشعار (Toast) بدلاً من alert() -->
@@ -409,6 +478,13 @@
                             <option value="ألعاب">ألعاب</option>
                         </select>
                     </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">نوع المنشور</label>
+                    <select id="newVideoFormat" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                        <option value="video">فيديو عادي</option><option value="short">Shorts عمودي</option>
+                    </select>
+                    <p class="text-[11px] text-gray-500 mt-1">اختر Shorts للمقاطع القصيرة المناسبة للعرض العمودي.</p>
                 </div>
                 <button onclick="addCustomVideo()" class="w-full mt-2 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm transition">
                     إضافة للمكتبة
@@ -565,6 +641,9 @@
         let creatorName = safeLoadText('yt_next_creator_name', 'أنت (نجم المنصة)') || 'أنت (نجم المنصة)';
         let sortMode = safeLoadText('abdullah_tube_sort', 'recent');
         if (!['recent', 'likes', 'title'].includes(sortMode)) sortMode = 'recent';
+        let searchScope = safeLoadText('abdullah_tube_search_scope', 'all');
+        if (!['all', 'title', 'channel', 'category'].includes(searchScope)) searchScope = 'all';
+        let currentShortVideo = null;
         let sessionLocalUrls = {};
         let mediaRecorder = null;
         let recordedChunks = [];
@@ -588,6 +667,7 @@
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         const savedBadge = document.getElementById('savedBadge');
         const sortSelect = document.getElementById('sortSelect');
+        const searchScopeSelect = document.getElementById('searchScopeSelect');
 
         // تهيئة التطبيق
         function init() {
@@ -602,6 +682,14 @@
                 sortMode = ['recent', 'likes', 'title'].includes(sortSelect.value) ? sortSelect.value : 'recent';
                 safeSave('abdullah_tube_sort', sortMode);
                 renderVideos();
+                renderShorts();
+            });
+            searchScopeSelect.value = searchScope;
+            searchScopeSelect.addEventListener('change', () => {
+                searchScope = ['all', 'title', 'channel', 'category'].includes(searchScopeSelect.value) ? searchScopeSelect.value : 'all';
+                safeSave('abdullah_tube_search_scope', searchScope);
+                renderVideos();
+                renderShorts();
             });
 
             // البحث بزر البحث أو مفتاح Enter.
@@ -636,14 +724,16 @@
             searchInput.addEventListener('input', (e) => {
                 currentSearch = e.target.value.trim().toLowerCase();
                 clearSearchBtn.classList.toggle('hidden', !currentSearch);
-                renderVideos();
+                if (currentFilter === 'shorts') renderShorts();
+                else renderVideos();
             });
 
             clearSearchBtn.addEventListener('click', () => {
                 searchInput.value = '';
                 currentSearch = '';
                 clearSearchBtn.classList.add('hidden');
-                renderVideos();
+                if (currentFilter === 'shorts') renderShorts();
+                else renderVideos();
             });
 
             // زر الوضع الليلي/النهاري مع حفظ الاختيار.
@@ -666,6 +756,12 @@
             document.getElementById('savedTabBtn').addEventListener('click', () => {
                 filterBySidebar('saved');
             });
+            document.addEventListener('keydown', (event) => {
+                if (!currentShortVideo) return;
+                if (event.key === 'Escape') closeShortViewer();
+                if (event.key === 'ArrowDown') moveShort(1);
+                if (event.key === 'ArrowUp') moveShort(-1);
+            });
         }
 
         function applyTheme(mode, persist = true) {
@@ -683,7 +779,8 @@
         function applySearch() {
             currentSearch = searchInput.value.trim().toLocaleLowerCase();
             clearSearchBtn.classList.toggle('hidden', !currentSearch);
-            renderVideos();
+            if (currentFilter === 'shorts') renderShorts();
+            else renderVideos();
             if (currentSearch) showToast('تم البحث في مكتبة الفيديوهات');
         }
 
@@ -703,16 +800,35 @@
         function selectCategory(cat) {
             currentCategory = cat;
             currentFilter = 'all';
+            document.getElementById('heroBanner').classList.remove('hidden');
+            document.getElementById('shortsSection').classList.add('hidden');
+            document.getElementById('videoLibrarySection').classList.remove('hidden');
+            categoriesBar.classList.remove('hidden');
             renderCategories();
             renderVideos();
+            closePlayer();
         }
 
         function filterBySidebar(filter) {
             currentFilter = filter;
             const profileSec = document.getElementById('creatorProfileSection');
+            const shortsSection = document.getElementById('shortsSection');
+            const videoLibrarySection = document.getElementById('videoLibrarySection');
+            const heroBanner = document.getElementById('heroBanner');
             profileSec.classList.toggle('hidden', filter !== 'profile');
+            shortsSection.classList.toggle('hidden', filter !== 'shorts');
+            videoLibrarySection.classList.toggle('hidden', filter === 'shorts');
+            heroBanner.classList.toggle('hidden', filter !== 'all');
+            categoriesBar.classList.toggle('hidden', filter === 'shorts');
             if (filter === 'profile') updateCreatorStats();
 
+            if (filter === 'shorts') {
+                renderShorts();
+                closePlayer();
+                closeShortViewer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
             if (filter === 'all') {
                 currentCategory = 'الكل';
                 sectionHeading.textContent = 'مقترحات لك';
@@ -804,10 +920,15 @@
             searchInput.value = '';
             clearSearchBtn.classList.add('hidden');
             document.getElementById('creatorProfileSection').classList.add('hidden');
+            document.getElementById('heroBanner').classList.remove('hidden');
+            document.getElementById('shortsSection').classList.add('hidden');
+            document.getElementById('videoLibrarySection').classList.remove('hidden');
+            categoriesBar.classList.remove('hidden');
             sectionHeading.textContent = 'مقترحات لك';
             renderCategories();
             renderVideos();
             closePlayer();
+            closeShortViewer();
         }
 
         function escapeHTML(value) {
@@ -831,10 +952,13 @@
 
             const filtered = sortVideoItems(sourceList.filter(v => {
                 const matchCat = currentCategory === 'الكل' || v.category === currentCategory;
-                const matchSearch = !currentSearch ||
-                    String(v.title || '').toLocaleLowerCase().includes(currentSearch) ||
-                    String(v.channel || '').toLocaleLowerCase().includes(currentSearch) ||
-                    String(v.category || '').toLocaleLowerCase().includes(currentSearch);
+                const searchableFields = searchScope === 'title' ? [v.title]
+                    : searchScope === 'channel' ? [v.channel]
+                    : searchScope === 'category' ? [v.category]
+                    : [v.title, v.channel, v.category];
+                const matchSearch = !currentSearch || searchableFields.some(field =>
+                    String(field || '').toLocaleLowerCase().includes(currentSearch)
+                );
                 const matchFilter =
                     currentFilter === 'all' ||
                     currentFilter === 'history' ||
@@ -899,8 +1023,128 @@
             }).join('');
         }
 
+        function getShortVideos() {
+            return sortVideoItems(allVideos.filter(video => video.format === 'short'));
+        }
+
+        function renderShorts() {
+            const grid = document.getElementById('shortsGrid');
+            const empty = document.getElementById('shortsEmpty');
+            const shorts = getShortVideos().filter(video => {
+                if (!currentSearch) return true;
+                const fields = searchScope === 'title' ? [video.title]
+                    : searchScope === 'channel' ? [video.channel]
+                    : searchScope === 'category' ? [video.category]
+                    : [video.title, video.channel, video.category];
+                return fields.some(field => String(field || '').toLocaleLowerCase().includes(currentSearch));
+            });
+            grid.innerHTML = '';
+            empty.classList.toggle('hidden', shorts.length > 0);
+            if (!shorts.length) return;
+            grid.innerHTML = shorts.map(video => {
+                const id = escapeHTML(video.id);
+                const title = escapeHTML(video.title || 'مقطع قصير');
+                const channel = escapeHTML(video.channel || 'قناة');
+                const thumbnail = escapeHTML(video.thumbnail || '');
+                return `
+                    <button type="button" onclick="openShortPlayer('${id}')" class="shorts-card text-right group">
+                        <img src="${thumbnail}" alt="${title}" loading="lazy">
+                        <span class="absolute top-3 right-3 z-10 rounded-full bg-red-600/90 px-2.5 py-1 text-[10px] font-extrabold text-white">SHORT</span>
+                        <span class="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/55 text-white flex items-center justify-center border border-white/30 group-hover:bg-red-600 transition"><i class="fa-solid fa-play"></i></span>
+                        <span class="absolute bottom-0 right-0 left-0 z-10 p-3 text-white"><span class="block font-extrabold text-sm leading-relaxed line-clamp-3">${title}</span><span class="block text-[11px] text-gray-300 mt-1 truncate">${channel}</span></span>
+                    </button>`;
+            }).join('');
+        }
+
+        function openShortPlayer(videoId) {
+            const video = getShortVideos().find(item => item.id === videoId);
+            if (!video) { showToast('لم يتم العثور على هذا المقطع.'); return; }
+            currentShortVideo = video;
+            watchHistory = [video.id, ...watchHistory.filter(id => id !== video.id)].slice(0, 20);
+            safeSave('yt_next_history', JSON.stringify(watchHistory));
+            const frame = document.getElementById('shortViewerFrame');
+            const local = document.getElementById('shortViewerLocal');
+            if (video.isLocal && sessionLocalUrls[video.id]) {
+                frame.classList.add('hidden');
+                frame.src = '';
+                local.classList.remove('hidden');
+                local.src = sessionLocalUrls[video.id];
+            } else {
+                local.pause();
+                local.src = '';
+                local.classList.add('hidden');
+                frame.classList.remove('hidden');
+                frame.src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`;
+            }
+            document.getElementById('shortViewerTitle').textContent = video.title || 'مقطع قصير';
+            document.getElementById('shortViewerChannel').textContent = video.channel || '';
+            document.getElementById('shortViewer').classList.remove('hidden');
+            updateShortActions();
+        }
+
+        function closeShortViewer() {
+            const frame = document.getElementById('shortViewerFrame');
+            const local = document.getElementById('shortViewerLocal');
+            if (frame) frame.src = '';
+            if (local) { local.pause(); local.src = ''; }
+            const viewer = document.getElementById('shortViewer');
+            if (viewer) viewer.classList.add('hidden');
+            currentShortVideo = null;
+        }
+
+        function moveShort(direction) {
+            if (!currentShortVideo) return;
+            const shorts = getShortVideos();
+            if (shorts.length < 2) return;
+            const index = shorts.findIndex(video => video.id === currentShortVideo.id);
+            openShortPlayer(shorts[(index + direction + shorts.length) % shorts.length].id);
+        }
+
+        function updateShortActions() {
+            if (!currentShortVideo) return;
+            const liked = likedVideos.includes(currentShortVideo.id);
+            const saved = savedVideos.includes(currentShortVideo.id);
+            document.getElementById('shortLikeBtn').innerHTML = liked
+                ? '<i class="fa-solid fa-heart text-red-400 ml-1"></i> تم الإعجاب'
+                : '<i class="fa-regular fa-heart ml-1"></i> إعجاب';
+            document.getElementById('shortSaveBtn').innerHTML = saved
+                ? '<i class="fa-solid fa-bookmark text-red-400 ml-1"></i> محفوظ'
+                : '<i class="fa-regular fa-bookmark ml-1"></i> حفظ';
+        }
+
+        function toggleShortLike() {
+            if (!currentShortVideo) return;
+            const id = currentShortVideo.id;
+            likedVideos = likedVideos.includes(id) ? likedVideos.filter(item => item !== id) : [...likedVideos, id];
+            safeSave('yt_next_liked', JSON.stringify(likedVideos));
+            updateShortActions();
+            if (currentFilter === 'liked') renderVideos();
+        }
+
+        function toggleShortSave() {
+            if (!currentShortVideo) return;
+            const id = currentShortVideo.id;
+            savedVideos = savedVideos.includes(id) ? savedVideos.filter(item => item !== id) : [...savedVideos, id];
+            safeSave('yt_next_saved', JSON.stringify(savedVideos));
+            updateSavedBadge();
+            updateShortActions();
+        }
+
+        function openCurrentShortInPlayer() {
+            if (!currentShortVideo) return;
+            const id = currentShortVideo.id;
+            closeShortViewer();
+            currentFilter = 'all';
+            document.getElementById('shortsSection').classList.add('hidden');
+            document.getElementById('videoLibrarySection').classList.remove('hidden');
+            document.getElementById('heroBanner').classList.add('hidden');
+            categoriesBar.classList.remove('hidden');
+            openPlayer(id);
+        }
+
         // فتح مشغل الفيديو
         function openPlayer(videoId) {
+            closeShortViewer();
             const video = allVideos.find(v => v.id === videoId);
             if (!video) return;
 
@@ -1205,7 +1449,8 @@
         }
 
         // إضافة فيديو مخصص من رابط YouTube
-        function openAddModal() {
+        function openAddModal(format = 'video') {
+            document.getElementById('newVideoFormat').value = format === 'short' ? 'short' : 'video';
             document.getElementById('addVideoModal').classList.remove('hidden');
         }
 
@@ -1232,6 +1477,7 @@
             const title = document.getElementById('newVideoTitle').value.trim();
             const channel = document.getElementById('newVideoChannel').value.trim() || `${creatorName} ✓`;
             const category = document.getElementById('newVideoCategory').value;
+            const format = document.getElementById('newVideoFormat').value === 'short' ? 'short' : 'video';
             const youtubeId = extractYouTubeId(url);
 
             if (!title || (!localSource && !youtubeId)) {
@@ -1249,6 +1495,7 @@
                 id: newId,
                 youtubeId: isLocal ? '' : youtubeId,
                 isLocal,
+                format,
                 title,
                 channel,
                 views: '0 مشاهدة',
@@ -1280,8 +1527,9 @@
             document.getElementById('newVideoUrl').value = '';
             document.getElementById('newVideoTitle').value = '';
             document.getElementById('newVideoChannel').value = '';
+            document.getElementById('newVideoFormat').value = 'video';
             closeAddModal();
-            filterBySidebar('profile');
+            filterBySidebar(format === 'short' ? 'shorts' : 'profile');
             updateCreatorStats();
             showToast(isLocal
                 ? 'أُضيف الفيديو إلى مكتبتك لهذه الجلسة فقط.'
@@ -1305,7 +1553,9 @@
             closePlayer, playPrevVideo, playNextVideo, playRandomVideo, deleteCurrentVideo,
             toggleTheaterMode, toggleLike, toggleSaveCurrent, copyVideoLink,
             createAudiencePoll, addComment, saveNote, closeAddModal, startCameraRecording,
-            stopCameraRecording, addCustomVideo, openPlayer, toggleSave, voteAudiencePoll
+            stopCameraRecording, addCustomVideo, openPlayer, toggleSave, voteAudiencePoll,
+            renderShorts, openShortPlayer, closeShortViewer, moveShort, toggleShortLike,
+            toggleShortSave, openCurrentShortInPlayer
         });
 
         window.addEventListener('DOMContentLoaded', init);
