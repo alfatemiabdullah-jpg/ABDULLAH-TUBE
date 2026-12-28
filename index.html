@@ -613,13 +613,24 @@
                 }
             });
 
-            // إرسال التعليق عند الضغط على Enter
+            // إرسال التعليق عند الضغط على Enter.
             const commentInputEl = document.getElementById('commentInput');
             if (commentInputEl) {
                 commentInputEl.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') addComment();
                 });
             }
+
+            // حفظ الملاحظات تلقائياً أثناء الكتابة.
+            const videoNotesEl = document.getElementById('videoNotes');
+            videoNotesEl.addEventListener('input', () => {
+                if (!currentVideo) return;
+                videoNotes[currentVideo.id] = videoNotesEl.value;
+                const saved = safeSave('yt_next_notes', JSON.stringify(videoNotes));
+                const status = document.getElementById('notesSavedStatus');
+                status.textContent = saved ? 'تم الحفظ تلقائياً ✓' : 'تعذر الحفظ';
+                status.classList.toggle('hidden', !saved);
+            });
 
             // أحداث البحث
             searchInput.addEventListener('input', (e) => {
@@ -997,14 +1008,14 @@
             const listEl = document.getElementById('upNextList');
             const others = allVideos.filter(v => v.id !== currentVideo.id);
             listEl.innerHTML = others.map(v => `
-                <div onclick="openPlayer('${v.id}')" class="flex gap-2.5 items-center cursor-pointer group p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition">
+                <div onclick="openPlayer('${escapeHTML(v.id)}')" class="flex gap-2.5 items-center cursor-pointer group p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition">
                     <div class="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-gray-200 dark:bg-gray-800">
-                        <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition">
-                        <span class="absolute bottom-1 left-1 bg-black/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${v.duration}</span>
+                        <img src="${escapeHTML(v.thumbnail)}" alt="${escapeHTML(v.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition">
+                        <span class="absolute bottom-1 left-1 bg-black/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">${escapeHTML(v.duration)}</span>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h4 class="font-bold text-xs leading-snug line-clamp-2 group-hover:text-red-500 transition">${v.title}</h4>
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">${v.channel}</p>
+                        <h4 class="font-bold text-xs leading-snug line-clamp-2 group-hover:text-red-500 transition">${escapeHTML(v.title)}</h4>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">${escapeHTML(v.channel)}</p>
                     </div>
                 </div>
             `).join('');
@@ -1098,6 +1109,7 @@
             }
             safeSave('yt_next_liked', JSON.stringify(likedVideos));
             updatePlayerButtons();
+            if (currentFilter === 'profile') updateCreatorStats();
         }
 
         function updatePlayerButtons() {
@@ -1239,11 +1251,11 @@
                 isLocal,
                 title,
                 channel,
-                views: '1,450 مشاهدة',
+                views: '0 مشاهدة',
                 time: 'الآن',
                 duration: isLocal ? 'حصري' : 'YouTube',
                 category,
-                trending: true,
+                trending: false,
                 likes: 0,
                 thumbnail: isLocal
                     ? `https://placehold.co/640x360/7f1d1d/fecaca?text=${encodeURIComponent(title.slice(0, 18))}`
