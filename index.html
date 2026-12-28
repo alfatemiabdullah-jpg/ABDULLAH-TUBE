@@ -998,3 +998,156 @@
             if (!currentVideo) return;
             const url = `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`;
             const input = document.createElement('input');
+            input.value = url;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast('تم نسخ رابط الفيديو!');
+        }
+
+        function updateSavedBadge() {
+            if (savedVideos.length > 0) {
+                savedBadge.textContent = savedVideos.length;
+                savedBadge.classList.remove('hidden');
+            } else {
+                savedBadge.classList.add('hidden');
+            }
+        }
+
+        // التعليقات
+        function renderComments() {
+            if (!currentVideo) return;
+            const list = videoComments[currentVideo.id] || [];
+            document.getElementById('commentsCount').textContent = list.length;
+            const container = document.getElementById('commentsList');
+            if (list.length === 0) {
+                container.innerHTML = '<p class="text-xs text-gray-500 text-center py-3">كن أول من يكتب تعليقاً!</p>';
+                return;
+            }
+            container.innerHTML = list.map(c => `
+                <div class="flex gap-3 items-start bg-gray-50 dark:bg-[#0f0f0f] p-3 rounded-xl">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">أ</div>
+                    <div>
+                        <p class="text-xs font-bold mb-0.5">أنت <span class="text-[10px] font-normal text-gray-400 mr-1">${c.time}</span></p>
+                        <p class="text-sm text-gray-700 dark:text-gray-300">${c.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addComment() {
+            if (!currentVideo) return;
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (!text) return;
+            if (!videoComments[currentVideo.id]) videoComments[currentVideo.id] = [];
+            videoComments[currentVideo.id].unshift({ text, time: 'الآن' });
+            localStorage.setItem('yt_next_comments', JSON.stringify(videoComments));
+            input.value = '';
+            renderComments();
+            showToast('تم إضافة تعليقك');
+        }
+
+        // إضافة فيديو مخصص من رابط YouTube
+        function openAddModal() {
+            document.getElementById('addVideoModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            stopCameraRecording();
+            const preview = document.getElementById('cameraPreview');
+            if (preview) {
+                preview.srcObject = null;
+                preview.classList.add('hidden');
+            }
+            document.getElementById('addVideoModal').classList.add('hidden');
+        }
+
+        function extractYouTubeId(url) {
+            const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            return match ? match[1] : null;
+        }
+
+        function addCustomVideo() {
+            const fileInput = document.getElementById('newVideoFile');
+            const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+            const localSource = recordedVideoBlob || file;
+            const url = document.getElementById('newVideoUrl').value.trim();
+            const title = document.getElementById('newVideoTitle').value.trim();
+            const channel = document.getElementById('newVideoChannel').value.trim() || `${creatorName} ✓`;
+            const category = document.getElementById('newVideoCategory').value;
+            const youtubeId = extractYouTubeId(url);
+
+            if (!title || (!localSource && !youtubeId)) {
+                showToast('صوّر فيديو أو اختر ملفاً من جهازك مع كتابة العنوان');
+                return;
+            }
+
+            const newId = 'custom_' + Date.now();
+            const isLocal = Boolean(localSource);
+            if (isLocal) {
+                sessionLocalUrls[newId] = URL.createObjectURL(localSource);
+            }
+
+            const newVid = {
+                id: newId,
+                youtubeId: isLocal ? '' : youtubeId,
+                isLocal,
+                title,
+                channel,
+                views: '1,450 مشاهدة',
+                time: 'الآن',
+                duration: isLocal ? 'حصري' : 'YouTube',
+                category,
+                trending: true,
+                likes: 120,
+                thumbnail: isLocal
+                    ? `https://placehold.co/640x360/7f1d1d/fecaca?text=${encodeURIComponent(title.slice(0, 18))}`
+                    : `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
+                avatar: `https://placehold.co/100x100/ef4444/ffffff?text=${encodeURIComponent(channel.charAt(0))}`,
+                description: isLocal
+                    ? 'فيديو حصري تم تصويره أو رفعه مباشرة داخل التطبيق.'
+                    : 'تمت إضافة هذا الفيديو بواسطة المستخدم.'
+            };
+
+            customVideos.unshift(newVid);
+            // تفاعل تلقائي من جمهورك داخل التطبيق
+            videoComments[newId] = [
+                { text: 'مبدع كالعادة! استمر يا بطل 🔥', time: 'الآن' },
+                { text: 'أول مشاهدة وأول لايك لنجم المنصة 🌟', time: 'الآن' }
+            ];
+            localStorage.setItem('yt_next_comments', JSON.stringify(videoComments));
+            followersCount += 120;
+            localStorage.setItem('yt_next_followers', String(followersCount));
+
+            if (!isLocal) {
+                localStorage.setItem('yt_next_custom', JSON.stringify(customVideos.filter(v => !v.isLocal)));
+            }
+            allVideos = [...customVideos, ...videosData];
+
+            recordedVideoBlob = null;
+            if (fileInput) fileInput.value = '';
+            document.getElementById('newVideoUrl').value = '';
+            document.getElementById('newVideoTitle').value = '';
+            document.getElementById('newVideoChannel').value = '';
+            closeAddModal();
+            filterBySidebar('profile');
+            showToast('تم نشر فيديوك وتفاعل معه 120 متابع جديد! 🌟');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
