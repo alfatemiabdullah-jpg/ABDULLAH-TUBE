@@ -128,6 +128,9 @@
             <button onclick="filterBySidebar('saved')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
                 <i class="fa-solid fa-bookmark w-5 text-center"></i> قائمة المشاهدة
             </button>
+            <button onclick="filterBySidebar('liked')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
+                <i class="fa-solid fa-heart w-5 text-center text-rose-500"></i> الفيديوهات المعجب بها
+            </button>
             <button onclick="filterBySidebar('history')" class="sidebar-btn flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 font-medium text-sm transition">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> سجل المشاهدة
             </button>
@@ -178,11 +181,11 @@
                                 <h2 id="profileName" class="text-2xl font-extrabold">أنت (نجم المنصة)</h2>
                                 <i class="fa-solid fa-circle-check text-blue-500 text-lg" title="حساب مشهور موثق"></i>
                             </div>
-                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">صانع محتوى حصري على YouTube Next • يمكنك رفع فيديوهاتك وزيادة متابعيك داخل التطبيق</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">مساحة إدارة محتواك على ABDULLAH TUBE • الإحصاءات هنا محلية على هذا المتصفح</p>
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3 text-xs font-bold">
-                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-users text-blue-500 ml-1"></i> <span id="statFollowers">12,500</span> متابع</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-eye text-emerald-500 ml-1"></i> <span id="statViews">0</span> مشاهدة</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-video text-blue-500 ml-1"></i> <span id="statVideos">0</span> فيديو</span>
                                 <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-heart text-red-500 ml-1"></i> <span id="statLikes">0</span> إعجاب</span>
+                                <span class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-black/30"><i class="fa-solid fa-bookmark text-amber-500 ml-1"></i> <span id="statSaved">0</span> محفوظ</span>
                             </div>
                         </div>
                     </div>
@@ -319,9 +322,20 @@
 
             <!-- شبكة الفيديوهات -->
             <section>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 id="sectionHeading" class="text-lg font-bold">مقترحات لك</h2>
-                    <span id="resultsCount" class="text-xs text-gray-500 dark:text-gray-400"></span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 id="sectionHeading" class="text-lg font-bold">مقترحات لك</h2>
+                        <span id="resultsCount" class="text-xs text-gray-500 dark:text-gray-400"></span>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
+                        <i class="fa-solid fa-arrow-down-wide-short"></i>
+                        ترتيب الفيديوهات
+                        <select id="sortSelect" class="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#1a1a1a] text-gray-800 dark:text-gray-100 px-3 py-2 outline-none focus:ring-2 focus:ring-red-500">
+                            <option value="recent">الأحدث أولاً</option>
+                            <option value="likes">الأكثر إعجاباً</option>
+                            <option value="title">حسب العنوان</option>
+                        </select>
+                    </label>
                 </div>
                 <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                     <!-- يتم توليد بطاقات الفيديو بواسطة JavaScript -->
@@ -330,8 +344,8 @@
                     <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center mb-4">
                         <i class="fa-solid fa-video-slash text-2xl text-gray-400"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-1">لا توجد نتائج مطابقة</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">جرب البحث بكلمة مختلفة أو اختر تصنيفاً آخر.</p>
+                    <h3 id="emptyTitle" class="font-bold text-lg mb-1">لا توجد نتائج مطابقة</h3>
+                    <p id="emptyDescription" class="text-sm text-gray-500 dark:text-gray-400 mb-4">جرب البحث بكلمة مختلفة أو اختر تصنيفاً آخر.</p>
                     <button onclick="resetView()" class="px-5 py-2 rounded-full bg-red-500 text-white text-sm font-semibold hover:bg-red-600 transition">عرض كل الفيديوهات</button>
                 </div>
             </section>
@@ -355,6 +369,7 @@
                 <div>
                     <label class="block text-xs font-semibold mb-1 text-gray-500 dark:text-gray-400">ارفع فيديو من جهازك (MP4 / WebM)</label>
                     <input type="file" id="newVideoFile" accept="video/*" class="w-full bg-gray-50 dark:bg-[#0f0f0f] border border-gray-200 dark:border-white/10 rounded-xl px-3 py-2 text-xs">
+                    <p class="text-[11px] text-amber-600 dark:text-amber-400 mt-1.5 leading-relaxed">تنبيه: ملف الفيديو من جهازك يعمل داخل هذه الجلسة فقط؛ لم يُرفع إلى خادم عام بعد.</p>
                 </div>
                 <div class="bg-red-500/5 border border-red-500/20 rounded-xl p-3 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
@@ -531,7 +546,7 @@
 
         function safeSave(key, value) {
             try {
-                safeSave(key, String(value));
+                localStorage.setItem(key, String(value));
                 return true;
             } catch (error) {
                 console.warn('تعذر حفظ البيانات محلياً:', key, error);
@@ -548,6 +563,8 @@
         let followersCount = Number.parseInt(safeLoadText('yt_next_followers', '12500'), 10);
         if (!Number.isFinite(followersCount)) followersCount = 12500;
         let creatorName = safeLoadText('yt_next_creator_name', 'أنت (نجم المنصة)') || 'أنت (نجم المنصة)';
+        let sortMode = safeLoadText('abdullah_tube_sort', 'recent');
+        if (!['recent', 'likes', 'title'].includes(sortMode)) sortMode = 'recent';
         let sessionLocalUrls = {};
         let mediaRecorder = null;
         let recordedChunks = [];
@@ -570,12 +587,31 @@
         const searchInput = document.getElementById('searchInput');
         const clearSearchBtn = document.getElementById('clearSearchBtn');
         const savedBadge = document.getElementById('savedBadge');
+        const sortSelect = document.getElementById('sortSelect');
 
         // تهيئة التطبيق
         function init() {
             renderCategories();
             updateSavedBadge();
             renderVideos();
+
+            // استعادة المظهر والترتيب المفضلين.
+            applyTheme(safeLoadText('abdullah_tube_theme', 'dark'), false);
+            sortSelect.value = sortMode;
+            sortSelect.addEventListener('change', () => {
+                sortMode = ['recent', 'likes', 'title'].includes(sortSelect.value) ? sortSelect.value : 'recent';
+                safeSave('abdullah_tube_sort', sortMode);
+                renderVideos();
+            });
+
+            // البحث بزر البحث أو مفتاح Enter.
+            document.getElementById('searchBtn').addEventListener('click', applySearch);
+            searchInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    applySearch();
+                }
+            });
 
             // إرسال التعليق عند الضغط على Enter
             const commentInputEl = document.getElementById('commentInput');
@@ -599,16 +635,10 @@
                 renderVideos();
             });
 
-            // زر الوضع الليلي/النهاري
+            // زر الوضع الليلي/النهاري مع حفظ الاختيار.
             document.getElementById('themeToggle').addEventListener('click', () => {
-                const html = document.documentElement;
-                html.classList.toggle('dark');
-                const icon = document.getElementById('themeIcon');
-                if (html.classList.contains('dark')) {
-                    icon.className = 'fa-solid fa-sun text-lg text-amber-400';
-                } else {
-                    icon.className = 'fa-solid fa-moon text-lg text-gray-700';
-                }
+                const nextMode = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(nextMode, true);
             });
 
             // زر القائمة الجانبية للجوال
@@ -625,6 +655,25 @@
             document.getElementById('savedTabBtn').addEventListener('click', () => {
                 filterBySidebar('saved');
             });
+        }
+
+        function applyTheme(mode, persist = true) {
+            const isDark = mode !== 'light';
+            document.documentElement.classList.toggle('dark', isDark);
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = isDark
+                    ? 'fa-solid fa-sun text-lg text-amber-400'
+                    : 'fa-solid fa-moon text-lg text-gray-700';
+            }
+            if (persist) safeSave('abdullah_tube_theme', isDark ? 'dark' : 'light');
+        }
+
+        function applySearch() {
+            currentSearch = searchInput.value.trim().toLocaleLowerCase();
+            clearSearchBtn.classList.toggle('hidden', !currentSearch);
+            renderVideos();
+            if (currentSearch) showToast('تم البحث في مكتبة الفيديوهات');
         }
 
         // رسم أزرار التصنيفات
@@ -665,6 +714,9 @@
             } else if (filter === 'saved') {
                 currentCategory = 'الكل';
                 sectionHeading.textContent = 'قائمة المشاهدة لاحقاً';
+            } else if (filter === 'liked') {
+                currentCategory = 'الكل';
+                sectionHeading.textContent = 'الفيديوهات التي أعجبتك';
             } else if (filter === 'history') {
                 currentCategory = 'الكل';
                 sectionHeading.textContent = 'سجل المشاهدة';
@@ -676,13 +728,12 @@
 
         function updateCreatorStats() {
             const myVids = customVideos;
-            const totalLikes = myVids.reduce((sum, v) => sum + (v.likes || 0), 0);
-            const totalViews = myVids.length * 1450 + totalLikes * 12;
+            const totalLikes = myVids.reduce((sum, video) => sum + (Number(video.likes) || 0), 0);
             const nameEl = document.getElementById('profileName');
             if (nameEl) nameEl.textContent = creatorName;
-            document.getElementById('statFollowers').textContent = (followersCount + myVids.length * 120).toLocaleString('ar-EG');
-            document.getElementById('statViews').textContent = totalViews.toLocaleString('ar-EG');
+            document.getElementById('statVideos').textContent = myVids.length.toLocaleString('ar-EG');
             document.getElementById('statLikes').textContent = totalLikes.toLocaleString('ar-EG');
+            document.getElementById('statSaved').textContent = savedVideos.length.toLocaleString('ar-EG');
         }
 
         function editCreatorName() {
@@ -748,54 +799,88 @@
             closePlayer();
         }
 
-        // عرض الفيديوهات بعد التصفية
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
+        }
+
+        function sortVideoItems(items) {
+            const sorted = [...items];
+            if (sortMode === 'likes') sorted.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
+            if (sortMode === 'title') sorted.sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ar'));
+            return sorted;
+        }
+
+        // عرض الفيديوهات بعد التصفية والترتيب.
         function renderVideos() {
             const sourceList = currentFilter === 'history'
                 ? watchHistory.map(id => allVideos.find(v => v.id === id)).filter(Boolean)
                 : (currentFilter === 'profile' ? customVideos : allVideos);
 
-            const filtered = sourceList.filter(v => {
+            const filtered = sortVideoItems(sourceList.filter(v => {
                 const matchCat = currentCategory === 'الكل' || v.category === currentCategory;
-                const matchSearch = !currentSearch || 
-                    v.title.toLowerCase().includes(currentSearch) || 
-                    v.channel.toLowerCase().includes(currentSearch) ||
-                    v.category.toLowerCase().includes(currentSearch);
-                const matchFilter = 
-                    currentFilter === 'all' || 
+                const matchSearch = !currentSearch ||
+                    String(v.title || '').toLocaleLowerCase().includes(currentSearch) ||
+                    String(v.channel || '').toLocaleLowerCase().includes(currentSearch) ||
+                    String(v.category || '').toLocaleLowerCase().includes(currentSearch);
+                const matchFilter =
+                    currentFilter === 'all' ||
                     currentFilter === 'history' ||
                     currentFilter === 'profile' ||
                     (currentFilter === 'trending' && v.trending) ||
-                    (currentFilter === 'saved' && savedVideos.includes(v.id));
+                    (currentFilter === 'saved' && savedVideos.includes(v.id)) ||
+                    (currentFilter === 'liked' && likedVideos.includes(v.id));
                 return matchCat && matchSearch && matchFilter;
-            });
+            }));
 
             resultsCount.textContent = `${filtered.length} فيديو`;
 
             if (filtered.length === 0) {
                 videoGrid.innerHTML = '';
                 emptyState.classList.remove('hidden');
+                const title = document.getElementById('emptyTitle');
+                const description = document.getElementById('emptyDescription');
+                const emptyCopy = {
+                    saved: ['قائمة المشاهدة فارغة', 'احفظ الفيديوهات من زر العلامة المرجعية لتجدها هنا.'],
+                    liked: ['لم تُعجبك فيديوهات بعد', 'اضغط زر الإعجاب أثناء مشاهدة أي فيديو لإضافته إلى هذه القائمة.'],
+                    history: ['لا يوجد سجل مشاهدة بعد', 'افتح أي فيديو وسيظهر هنا في سجل المشاهدة.'],
+                    profile: ['لم تضف فيديوهات بعد', 'استخدم زر «نشر فيديو» لإضافة رابط أو فيديو محلي إلى مكتبتك.']
+                }[currentFilter] || ['لا توجد نتائج مطابقة', 'جرب البحث بكلمة مختلفة أو اختر تصنيفاً آخر.'];
+                title.textContent = emptyCopy[0];
+                description.textContent = emptyCopy[1];
                 return;
             }
 
             emptyState.classList.add('hidden');
             videoGrid.innerHTML = filtered.map(v => {
                 const isSaved = savedVideos.includes(v.id);
+                const title = escapeHTML(v.title || 'فيديو بدون عنوان');
+                const channel = escapeHTML(v.channel || 'قناة غير معروفة');
+                const category = escapeHTML(v.category || 'عام');
+                const thumbnail = escapeHTML(v.thumbnail || '');
+                const avatar = escapeHTML(v.avatar || '');
+                const duration = escapeHTML(v.duration || '');
+                const views = escapeHTML(v.views || '');
+                const time = escapeHTML(v.time || '');
+                const id = escapeHTML(v.id);
                 return `
-                    <article onclick="openPlayer('${v.id}')" class="group cursor-pointer flex flex-col gap-3">
+                    <article onclick="openPlayer('${id}')" class="group cursor-pointer flex flex-col gap-3 rounded-2xl p-1 hover:bg-gray-100/70 dark:hover:bg-white/[0.03] transition">
                         <div class="relative aspect-video rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-sm group-hover:shadow-xl transition duration-300">
-                            <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute bottom-2 left-2 bg-black/80 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${v.duration}</span>
-                            <button onclick="event.stopPropagation(); toggleSave('${v.id}')" title="حفظ للمشاهدة لاحقاً"
-                                class="absolute top-2 left-2 w-8 h-8 rounded-full bg-black/60 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition ${isSaved ? '!opacity-100 !bg-red-500' : ''}">
+                            <img src="${thumbnail}" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-2 right-2 bg-black/65 text-white text-[10px] font-bold px-2 py-1 rounded-lg">${category}</span>
+                            <span class="absolute bottom-2 left-2 bg-black/80 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">${duration}</span>
+                            <button onclick="event.stopPropagation(); toggleSave('${id}')" title="حفظ للمشاهدة لاحقاً" aria-label="حفظ الفيديو"
+                                class="absolute top-2 left-2 w-8 h-8 rounded-full bg-black/60 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition ${isSaved ? '!opacity-100 !bg-red-500' : ''}">
                                 <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark text-xs"></i>
                             </button>
                         </div>
-                        <div class="flex gap-3 items-start px-0.5">
-                            <img src="${v.avatar}" alt="${v.channel}" class="w-9 h-9 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-gray-800">
+                        <div class="flex gap-3 items-start px-1">
+                            <img src="${avatar}" alt="${channel}" loading="lazy" class="w-9 h-9 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-gray-800">
                             <div class="min-w-0">
-                                <h3 class="font-bold text-sm leading-snug line-clamp-2 group-hover:text-red-500 transition">${v.title}</h3>
-                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${v.channel}</p>
-                                <p class="text-xs text-gray-500 dark:text-gray-400">${v.views} • ${v.time}</p>
+                                <h3 class="font-bold text-sm leading-snug line-clamp-2 group-hover:text-red-500 transition">${title}</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${channel}</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">${views} • ${time}</p>
                             </div>
                         </div>
                     </article>
@@ -991,6 +1076,7 @@
             }
             safeSave('yt_next_saved', JSON.stringify(savedVideos));
             updateSavedBadge();
+            updateCreatorStats();
             renderVideos();
             if (currentVideo && currentVideo.id === videoId) {
                 updatePlayerButtons();
@@ -1035,16 +1121,31 @@
             showToast('تم حفظ الملاحظة محلياً');
         }
 
-        function copyVideoLink() {
+        async function copyVideoLink() {
             if (!currentVideo) return;
+            if (!currentVideo.youtubeId) {
+                showToast('هذا الفيديو محلي على جهازك؛ لم يحصل على رابط عام بعد.');
+                return;
+            }
             const url = `https://www.youtube.com/watch?v=${currentVideo.youtubeId}`;
-            const input = document.createElement('input');
-            input.value = url;
-            document.body.appendChild(input);
-            input.select();
-            document.execCommand('copy');
-            document.body.removeChild(input);
-            showToast('تم نسخ رابط الفيديو!');
+            try {
+                if (navigator.clipboard?.writeText && window.isSecureContext) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const input = document.createElement('textarea');
+                    input.value = url;
+                    input.style.position = 'fixed';
+                    input.style.opacity = '0';
+                    document.body.appendChild(input);
+                    input.select();
+                    const copied = document.execCommand('copy');
+                    document.body.removeChild(input);
+                    if (!copied) throw new Error('تعذر نسخ الرابط');
+                }
+                showToast('تم نسخ رابط الفيديو!');
+            } catch (error) {
+                showToast('تعذر النسخ تلقائياً؛ انسخ الرابط من YouTube.');
+            }
         }
 
         function updateSavedBadge() {
@@ -1059,19 +1160,20 @@
         // التعليقات
         function renderComments() {
             if (!currentVideo) return;
-            const list = videoComments[currentVideo.id] || [];
+            const stored = videoComments[currentVideo.id];
+            const list = Array.isArray(stored) ? stored : [];
             document.getElementById('commentsCount').textContent = list.length;
             const container = document.getElementById('commentsList');
             if (list.length === 0) {
                 container.innerHTML = '<p class="text-xs text-gray-500 text-center py-3">كن أول من يكتب تعليقاً!</p>';
                 return;
             }
-            container.innerHTML = list.map(c => `
+            container.innerHTML = list.map(comment => `
                 <div class="flex gap-3 items-start bg-gray-50 dark:bg-[#0f0f0f] p-3 rounded-xl">
                     <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">أ</div>
-                    <div>
-                        <p class="text-xs font-bold mb-0.5">أنت <span class="text-[10px] font-normal text-gray-400 mr-1">${c.time}</span></p>
-                        <p class="text-sm text-gray-700 dark:text-gray-300">${c.text}</p>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold mb-0.5">أنت <span class="text-[10px] font-normal text-gray-400 mr-1">${escapeHTML(comment?.time || 'الآن')}</span></p>
+                        <p class="text-sm text-gray-700 dark:text-gray-300 break-words">${escapeHTML(comment?.text || '')}</p>
                     </div>
                 </div>
             `).join('');
@@ -1142,7 +1244,7 @@
                 duration: isLocal ? 'حصري' : 'YouTube',
                 category,
                 trending: true,
-                likes: 120,
+                likes: 0,
                 thumbnail: isLocal
                     ? `https://placehold.co/640x360/7f1d1d/fecaca?text=${encodeURIComponent(title.slice(0, 18))}`
                     : `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`,
@@ -1153,14 +1255,8 @@
             };
 
             customVideos.unshift(newVid);
-            // تفاعل تلقائي من جمهورك داخل التطبيق
-            videoComments[newId] = [
-                { text: 'مبدع كالعادة! استمر يا بطل 🔥', time: 'الآن' },
-                { text: 'أول مشاهدة وأول لايك لنجم المنصة 🌟', time: 'الآن' }
-            ];
+            videoComments[newId] = [];
             safeSave('yt_next_comments', JSON.stringify(videoComments));
-            followersCount += 120;
-            safeSave('yt_next_followers', String(followersCount));
 
             if (!isLocal) {
                 safeSave('yt_next_custom', JSON.stringify(customVideos.filter(v => !v.isLocal)));
@@ -1174,7 +1270,10 @@
             document.getElementById('newVideoChannel').value = '';
             closeAddModal();
             filterBySidebar('profile');
-            showToast('تم نشر فيديوك وتفاعل معه 120 متابع جديد! 🌟');
+            updateCreatorStats();
+            showToast(isLocal
+                ? 'أُضيف الفيديو إلى مكتبتك لهذه الجلسة فقط.'
+                : 'أُضيف رابط الفيديو إلى مكتبتك على هذا المتصفح فقط.');
         }
 
         let toastTimer;
